@@ -1,259 +1,920 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paxneo Tech – Ứng dụng cho iPhone và Mac</title>
-<meta name="description" content="Paxneo Tech làm những ứng dụng gọn nhẹ cho iPhone và Mac: MemCredit chọn thẻ tín dụng và nhắc hạn thanh toán, WiFi Meter đo sóng WiFi trên thanh menu Mac. Miễn phí, không quảng cáo, dữ liệu nằm trên máy của bạn.">
-<meta property="og:title" content="Paxneo Tech – Ứng dụng cho iPhone và Mac">
-<meta property="og:description" content="MemCredit cho iPhone và WiFi Meter cho Mac. Miễn phí, không quảng cáo, dữ liệu nằm trên máy của bạn.">
+<title>Paxneo LLC — Autonomous AI for Social Commerce, Video Marketing &amp; Original Audio</title>
+<meta name="description" content="Paxneo LLC builds applied multimodal AI platforms: Paxneo Social for autonomous page operations and 24/7 AI sales, NEO-ULTRA for viral video intelligence and Meta ad optimization, and VibeChord for copyright-safe AI music synthesis powered by ACE-Step 1.5.">
+<link rel="canonical" href="https://paxneo.net/">
+<meta property="og:title" content="Paxneo LLC — Multimodal AI for Social Commerce, Video &amp; Original Audio">
+<meta property="og:description" content="Closed-loop AI software suite by Paxneo LLC: Paxneo Social, NEO-ULTRA, and VibeChord, alongside native apps for iPhone and Mac.">
 <meta property="og:url" content="https://paxneo.net/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Paxneo LLC">
+<meta property="og:image" content="https://paxneo.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paxneo LLC — Applied Multimodal AI: VibeChord, NEO-ULTRA, and Paxneo Social">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paxneo.net/og-image.png">
 <meta name="robots" content="index,follow">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-  :root{
-    --bg:#0a0a12;--bg-soft:#12121f;--card:#16162a;--line:rgba(255,255,255,.08);
-    --txt:#ECECF5;--muted:#9a9ab5;--violet:#7c5cff;--violet-2:#a78bff;--cyan:#22d3ee;
-    --green:#34d399;--amber:#fbbf24;--grad:linear-gradient(135deg,#7c5cff 0%,#22d3ee 100%);--radius:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-  header{position:sticky;top:0;z-index:20;background:rgba(10,10,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 22px}
-  .logo{font-weight:800;font-size:20px;letter-spacing:-.5px}
-  .logo .b{color:#1ba0e2}
-  .nav-r{display:flex;align-items:center;gap:18px}
-  .langsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
-  .langsw button{background:none;border:0;color:var(--muted);font-weight:700;font-size:12.5px;padding:7px 12px;cursor:pointer}
-  .langsw button.active{background:var(--grad);color:#0a0a12}
-
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;transition:transform .15s,opacity .15s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--grad);color:#0a0a12}
-  .btn-ghost{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.04)}
-
-  .hero{padding:72px 0 64px;position:relative}
-  .hero::before{content:"";position:absolute;inset:-120px 0 auto;height:520px;background:radial-gradient(600px 300px at 30% 30%,rgba(124,92,255,.22),transparent 70%),radial-gradient(500px 260px at 80% 20%,rgba(34,211,238,.16),transparent 70%);pointer-events:none}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
-  .pill{display:inline-block;border:1px solid rgba(167,139,255,.35);background:rgba(124,92,255,.1);color:var(--violet-2);padding:7px 16px;border-radius:999px;font-size:13.5px;font-weight:600;margin-bottom:24px}
-  .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-1.5px;margin-bottom:20px}
-  .hero p.lead{color:#cfcfe0;font-size:clamp(16px,2vw,19px);max-width:560px;margin-bottom:30px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .soon{color:var(--muted);font-size:14px;margin-top:14px}
-
-
-  section{padding:72px 0}
-  .sec-h{text-align:center;max-width:680px;margin:0 auto 44px}
-  .sec-h h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;margin-bottom:12px}
-  .sec-h p{color:var(--muted);font-size:16.5px}
-
-  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .feat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(124,92,255,.14);margin-bottom:14px}
-  .feat h3{font-size:19px;margin-bottom:8px;letter-spacing:-.3px}
-  .feat p{color:#c3c3d6;font-size:15px}
-
-  .example{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto}
-  .case{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:var(--card)}
-  .case.good{border-color:rgba(52,211,153,.4)}
-  .case.bad{border-color:rgba(251,191,36,.35)}
-  .case .big{font-size:40px;font-weight:800;letter-spacing:-1px;margin:6px 0}
-  .case.good .big{color:var(--green)}
-  .case.bad .big{color:var(--amber)}
-  .case p{color:#c3c3d6;font-size:14.5px}
-  .note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
-
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .step{padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
-  .step .n{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:1px;margin-bottom:8px}
-  .step h3{font-size:17px;margin-bottom:6px}
-  .step p{color:#c3c3d6;font-size:14.5px}
-
-  .banks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
-  .bank{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14.5px}
-
-  .privacy{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .pv{text-align:center;padding:22px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
-  .pv b{display:block;font-size:16px;margin:8px 0 4px}
-  .pv span{color:var(--muted);font-size:13.5px}
-  .pv .ic{font-size:26px}
-
-  .faq{max-width:760px;margin:0 auto}
-  details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 20px;margin-bottom:12px}
-  summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;color:var(--muted)}
-  details[open] summary::after{content:"–"}
-  details p{color:#c3c3d6;font-size:15px;margin-top:10px}
-
-
-  .final{text-align:center}
-  .final .box{background:radial-gradient(500px 220px at 50% 0%,rgba(124,92,255,.25),transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;padding:52px 24px}
-  .final h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;margin-bottom:12px}
-  .final p{color:var(--muted);margin-bottom:24px}
-
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13.5px}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  footer a:hover{color:var(--txt)}
-
-  @media (max-width:880px){
-    .hero-grid{grid-template-columns:1fr}
-    .phone{width:260px}
-    .features,.compare{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr}
-    .privacy{grid-template-columns:1fr 1fr}
-  }
-
-  .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px}
-  .app-top{display:flex;gap:16px;align-items:center}
-  .app-top img{width:76px;height:76px;border-radius:18px;background:#0f1022;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-  .app h3{font-size:24px;letter-spacing:-.4px}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-  .tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-  .tag.wait{border-color:rgba(251,191,36,.45);color:var(--amber)}
-  .app > p{color:#cfcfe0;font-size:15.5px}
-  .app ul{list-style:none;display:grid;gap:8px}
-  .app li{color:#c3c3d6;font-size:15px;padding-left:24px;position:relative}
-  .app li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-  .app .cta{margin-top:auto}
-  .btn-sm{padding:11px 18px;font-size:14px}
-  .hero.studio .lead{max-width:640px}
-  @media (max-width:880px){ .apps{grid-template-columns:1fr} }
-
-  /* Shared site navigation */
-  .nav-links{display:flex;gap:22px}
-  .nav-links a{color:var(--muted);font-size:15px;font-weight:500;text-decoration:none}
-  .nav-links a:hover{color:var(--txt);text-decoration:none}
-  .nav-links a.active{color:var(--txt);font-weight:700}
-  @media (max-width:880px){
-    nav{height:auto;flex-wrap:wrap;row-gap:8px;padding-top:12px;padding-bottom:10px}
-    .nav-r{display:contents}
-    .langsw{margin-left:auto}
-    .nav-links{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
-    .nav-links a{font-size:14px}
-  }
-</style>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/hero-sky.jpg" as="image">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paxneo.net/#organization",
+      "name": "Paxneo LLC",
+      "alternateName": "Paxneo Tech",
+      "url": "https://paxneo.net",
+      "logo": "https://paxneo.net/logo-white-bg.png",
+      "email": "thanh@paxneo.net",
+      "foundingDate": "2026-06-19",
+      "founder": {
+        "@type": "Person",
+        "name": "Tat Thanh Le",
+        "jobTitle": "Founder & Chief Architect",
+        "sameAs": [
+          "https://www.linkedin.com/in/paxle86",
+          "https://github.com/paxle1802"
+        ]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "30 N. Gould Street, Suite R",
+        "addressLocality": "Sheridan",
+        "addressRegion": "WY",
+        "postalCode": "82801",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://github.com/paxneo-llc",
+        "https://www.linkedin.com/company/paxneo-llc"
+      ],
+      "description": "Wyoming-incorporated applied AI software company building closed-loop multimodal AI platforms for social commerce, video intelligence, and copyright-safe generative audio."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Paxneo Social",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Cloud / Web",
+      "url": "https://paxneo.net/paxneo-social",
+      "publisher": { "@id": "https://paxneo.net/#organization" },
+      "description": "Multi-tenant autonomous social commerce platform with sandboxed LLM publishing, 24/7 catalog-grounded AI customer care, and EU AI Act Article 50 compliant order closing."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "NEO-ULTRA",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, Cloud",
+      "url": "https://paxneo.net/neo-ultra",
+      "publisher": { "@id": "https://paxneo.net/#organization" },
+      "description": "Multimodal viral video intelligence, 4-criteria AI script scoring, 36-band FFT beat-sync video compositing, neural TTS dubbing, and closed-loop Meta Conversions API ad engine."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "VibeChord",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 13+, iOS 16+, Cloud GPU",
+      "url": "https://paxneo.net/vibechord",
+      "publisher": { "@id": "https://paxneo.net/#organization" },
+      "description": "Generative AI music, neural singing (ACE-Step 1.5), real-time chord analysis, and MCP-enabled royalty-free commercial soundtrack engine for advertising video pipelines."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Rumpelo",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS, Android",
+      "url": "https://paxneo.net/rumpelo",
+      "publisher": { "@id": "https://paxneo.net/#organization" },
+      "description": "Phoneme-level AI German pronunciation coach powered by Azure AI Speech Pronunciation Assessment (de-DE) and Azure OpenAI for real-time IPA scoring, prosody analytics, and adaptive A1–C1 speaking drills."
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<header><nav>
-  <a href="/" class="logo">PAXNEO<span class="b">TECH</span></a>
-  <div class="nav-r">
-    <div class="nav-links">
-      <a href="/#apps" class="active" data-en="Apps">Ứng dụng</a>
-      <a href="/memcredit">MemCredit</a>
-      <a href="/wifimeter">WiFi Meter</a>
-      <a href="mailto:support@paxneo.net" data-en="Contact">Liên hệ</a>
+
+<header class="site-header site-header--over-hero">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label="Paxneo LLC">
+      <span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span>
+      <span>Paxneo</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-vi="Nền tảng AI">AI Platforms</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel nav-dd__panel--wide" role="menu">
+          <div class="nav-dd__head"><span data-vi="Hệ sinh thái AI">AI Software Suite</span><span>4</span></div>
+          <a href="/paxneo-social" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--mint"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v6A1.5 1.5 0 0 1 13.5 12H7l-3.5 3v-3H4.5A1.5 1.5 0 0 1 3 10.5v-6z"/></svg></span>
+            <span><span class="nav-dd__title">Paxneo Social <span class="nav-dd__pill nav-dd__pill--live">Live</span></span><span class="nav-dd__desc" data-vi="Vận hành đa Fanpage &amp; AI chốt đơn 24/7">Multi-tenant brand pages &amp; 24/7 AI sales</span></span>
+          </a>
+          <a href="/neo-ultra" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--brand"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7.5 6.8l4 2.2-4 2.2V6.8z"/></svg></span>
+            <span><span class="nav-dd__title">NEO-ULTRA <span class="nav-dd__pill nav-dd__pill--live">v1.0</span></span><span class="nav-dd__desc" data-vi="Phân tích video viral, dựng khớp beat &amp; Meta CAPI">Viral video intelligence, FFT beat-sync &amp; Meta CAPI</span></span>
+          </a>
+          <a href="/vibechord" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--lime"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13V4l8-1.5V11"/><circle cx="5" cy="13" r="2"/><circle cx="13" cy="11" r="2"/></svg></span>
+            <span><span class="nav-dd__title">VibeChord <span class="nav-dd__pill nav-dd__pill--accent">Beta</span></span><span class="nav-dd__desc" data-vi="Sáng tác nhạc &amp; vocal AI sạch bản quyền">ACE-Step 1.5 copyright-safe music &amp; AI vocals</span></span>
+          </a>
+          <a href="/rumpelo" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></span><span class="nav-dd__desc" data-vi="App AI luyện phát âm tiếng Đức · Azure AI Speech">German pronunciation AI coach · Azure AI Speech</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#products-hub" data-vi="Xem tất cả sản phẩm →">View all products →</a>
+            <a href="https://rumpelo.com" target="_blank" rel="noopener">rumpelo.com ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-vi="Ứng dụng">Apps</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel" role="menu">
+          <div class="nav-dd__head"><span data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</span><span>4</span></div>
+          <a href="https://rumpelo.com" target="_blank" rel="noopener" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo ↗ <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></span><span class="nav-dd__desc" data-vi="iOS &amp; Android · Luyện phát âm tiếng Đức AI">iOS &amp; Android · German Pronunciation AI</span></span>
+          </a>
+          <a href="/memcredit" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/memcredit/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">MemCredit <span class="nav-dd__pill nav-dd__pill--live">iOS</span></span><span class="nav-dd__desc" data-vi="Theo dõi sao kê &amp; hạn thanh toán thẻ tín dụng">Private credit card cycle &amp; bill tracker</span></span>
+          </a>
+          <a href="/wifimeter" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/wifimeter/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">WiFi Meter <span class="nav-dd__pill nav-dd__pill--live">macOS</span></span><span class="nav-dd__desc" data-vi="Đo tốc độ mạng thời gian thực trên menu bar">Menu bar real-time internet speed monitor</span></span>
+          </a>
+          <a href="/hp-printer-driver-macos" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/hp-printer-driver-macos/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">HP 10x Driver <span class="nav-dd__pill">Free</span></span><span class="nav-dd__desc" data-vi="Bộ cài driver HP Laser 103/107/108 cho Mac">Apple-Notarized HP Laser 103/107/108 installer</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#apps" data-vi="Xem tất cả ứng dụng →">Browse all apps →</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/#architecture" data-vi="Kiến trúc AI">Architecture</a>
+      <a href="/#pricing" data-vi="Bảng giá">Pricing</a>
+      <a href="/about" data-vi="Về công ty">About</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="langsw" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="vi">VI</button></div>
+      <a href="mailto:thanh@paxneo.net?subject=Paxneo%20AI%20Demo%20Request" class="btn btn-primary btn-sm" data-vi="Đặt lịch Demo">Request Demo</a>
+      <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
     </div>
-    <div class="langsw" id="langsw"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
   </div>
-</nav></header>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+  <div class="mobile-group" data-vi="Nền tảng AI">AI Platforms</div>
+  <a href="/paxneo-social" class="mobile-sub"><span>Paxneo Social</span><span class="nav-dd__pill nav-dd__pill--live">Live</span></a>
+  <a href="/neo-ultra" class="mobile-sub"><span>NEO-ULTRA</span><span class="nav-dd__pill nav-dd__pill--live">v1.0</span></a>
+  <a href="/vibechord" class="mobile-sub"><span>VibeChord</span><span class="nav-dd__pill nav-dd__pill--accent">Beta</span></a>
+  <a href="/rumpelo" class="mobile-sub"><span>Rumpelo</span><span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></a>
+  <div class="mobile-group" data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</div>
+  <a href="https://rumpelo.com" target="_blank" rel="noopener" class="mobile-sub"><span>rumpelo.com ↗</span><span class="nav-dd__pill nav-dd__pill--dev">iOS/Android</span></a>
+  <a href="/memcredit" class="mobile-sub"><span>MemCredit</span><span class="nav-dd__pill nav-dd__pill--live">iOS</span></a>
+  <a href="/wifimeter" class="mobile-sub"><span>WiFi Meter</span><span class="nav-dd__pill nav-dd__pill--live">macOS</span></a>
+  <a href="/hp-printer-driver-macos" class="mobile-sub"><span>HP 10x Driver</span><span class="nav-dd__pill">Free</span></a>
+  <div class="mobile-group" data-vi="Công ty">Company</div>
+  <a href="/#architecture" class="mobile-sub" data-vi="Kiến trúc AI">Architecture</a>
+  <a href="/#pricing" class="mobile-sub" data-vi="Bảng giá">Pricing</a>
+  <a href="/about" class="mobile-sub" data-vi="Về Paxneo LLC">About Paxneo LLC</a>
+  <a href="mailto:thanh@paxneo.net?subject=Paxneo%20AI%20Demo%20Request" class="btn btn-primary" data-vi="Đặt lịch Demo">Request Demo</a>
+</nav>
 
 <main>
-  <section class="hero studio"><div class="wrap">
-    <span class="pill" data-en="Paxneo Tech · Independent app studio">Paxneo Tech · Studio ứng dụng độc lập</span>
-    <h1 data-en="Small apps that &lt;span class='grad-text'&gt;solve real problems&lt;/span&gt;">Ứng dụng nhỏ, <span class="grad-text">giải quyết việc thật</span></h1>
-    <p class="lead" data-en="We build focused apps for iPhone and Mac. They are free, have no ads, and keep your data on your own device.">Chúng tôi làm những ứng dụng gọn nhẹ cho iPhone và Mac. Miễn phí, không quảng cáo, và dữ liệu của bạn luôn nằm trên máy của bạn.</p>
-    <div class="cta">
-      <a href="#apps" class="btn btn-primary" data-en="See our apps">Xem các ứng dụng</a>
-      <a href="mailto:support@paxneo.net" class="btn btn-ghost" data-en="Contact us">Liên hệ</a>
+  <!-- Hero -->
+  <section class="hero-sky">
+    <div class="hero-sky__bg" aria-hidden="true"></div>
+    <div class="container hero-sky__inner">
+      <p class="eyebrow" data-vi="Paxneo LLC · AI Đa phương thức cho Thương mại, Video, Âm nhạc &amp; Ngôn ngữ">Paxneo LLC · Applied Multimodal AI for Commerce, Video, Audio &amp; Speech</p>
+      <h1 data-vi="Phần mềm AI tự động cho thương mại, video quảng cáo, âm nhạc gốc và luyện phát âm AI">Autonomous AI software for social commerce, video marketing, original audio, and speech AI</h1>
+      <div class="hero-sub">
+        <p data-vi="Paxneo LLC phát triển bộ sản phẩm AI ứng dụng gồm Paxneo Social, NEO-ULTRA, VibeChord và Rumpelo (luyện phát âm tiếng Đức — đang phát triển), bên cạnh các ứng dụng Apple bản địa như MemCredit, WiFi Meter và HP 10x Driver.">Paxneo LLC builds applied AI software — Paxneo Social, NEO-ULTRA, VibeChord, and Rumpelo (German pronunciation AI, in development) — alongside shipped native Apple utilities including MemCredit, WiFi Meter, and HP 10x Driver.</p>
+        <div class="btn-row">
+          <a href="#products-hub" class="btn btn-primary" data-vi="Xem tất cả sản phẩm &amp; App">Explore All Products &amp; Apps</a>
+          <a href="https://rumpelo.com" target="_blank" rel="noopener" class="btn btn-secondary"><span data-vi="Rumpelo · Luyện tiếng Đức AI">Rumpelo · German AI</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        </div>
+      </div>
     </div>
-  </div></section>
 
-  <section id="apps" class="example"><div class="wrap">
-    <div class="sec-h">
-      <h2 data-en="Apps in development">Ứng dụng đang phát triển</h2>
-      <p data-en="Both apps have been submitted to Apple and are waiting for review.">Cả hai ứng dụng đã được gửi lên Apple và đang chờ duyệt.</p>
-    </div>
-    <div class="apps">
-      <article class="app">
-        <div class="app-top">
-          <img src="/memcredit/img/icon.png" alt="MemCredit">
-          <div>
-            <h3>MemCredit</h3>
-            <div class="tags"><span class="tag">iPhone</span><span class="tag" data-en="Free">Miễn phí</span><span class="tag wait" data-en="Waiting for App Store review">Đang chờ Apple duyệt</span></div>
+    <!-- Product composition: Paxneo AI Suite closed-loop console -->
+    <div class="container" style="position:relative">
+      <div class="home-shot fade-bottom" aria-hidden="true">
+        <div class="bezel">
+          <div class="window ui">
+            <aside class="ui-sidebar">
+              <div class="ws"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo AI Suite</span></div>
+              <div class="ui-group" data-vi="Nền tảng AI">AI Platforms</div>
+              <div class="ui-nav is-on"><span>Paxneo Social</span><span class="n">LIVE</span></div>
+              <div class="ui-nav"><span>NEO-ULTRA</span><span class="n">v1.0</span></div>
+              <div class="ui-nav"><span>VibeChord</span><span class="n">MCP</span></div>
+              <div class="ui-group" data-vi="Luồng GPU &amp; Cloud">Pipelines</div>
+              <div class="ui-nav"><span data-vi="Chấm kịch bản">Script Judge</span><span class="n">4-axis</span></div>
+              <div class="ui-nav"><span data-vi="Sáng tác nhạc AI">ACE-Step 1.5</span><span class="n">GPU</span></div>
+              <div class="ui-nav"><span data-vi="CSKH &amp; Chốt đơn">Sales Agent</span><span class="n">24/7</span></div>
+              <div class="ui-nav"><span data-vi="Đo đơn CAPI">Meta CAPI</span><span class="n">SHA256</span></div>
+            </aside>
+            <div class="content">
+              <div class="content-head">
+                <div class="ui-title"><span data-vi="Điều phối đa tenant">Closed-Loop Operations</span><span class="mono">paxneo-cloud · gpu-worker</span></div>
+                <div class="ui-seg"><span class="is-on" data-vi="14 ngày">14d</span><span>30d</span><span>API</span></div>
+              </div>
+              <div class="ui-kpis">
+                <div class="ui-kpi">
+                  <div class="l" data-vi="Tỷ lệ tự duyệt bài (14 ngày)">Autonomous Approval Gate</div>
+                  <div class="v tnum">94.2<small>%</small></div>
+                  <div class="d up" data-vi="Đạt ngưỡng ≥90% tự động">≥90% graduation met</div>
+                </div>
+                <div class="ui-kpi">
+                  <div class="l" data-vi="Trợ lý CSKH &amp; chốt đơn">24/7 AI Sales Agent</div>
+                  <div class="v tnum">EU Art. 50</div>
+                  <div class="d" data-vi="Messenger + WhatsApp RAG">Messenger · WhatsApp · pgvector</div>
+                </div>
+                <div class="ui-kpi">
+                  <div class="l" data-vi="Âm thanh bản quyền sạch">Copyright-Safe Audio</div>
+                  <div class="v tnum">100<small>%</small></div>
+                  <div class="d up" data-vi="Xuất từ VibeChord ACE-Step 1.5">Original M4A via VibeChord</div>
+                </div>
+              </div>
+              <div class="ui-table-wrap">
+                <table class="ui-table">
+                  <thead>
+                    <tr>
+                      <th data-vi="Luồng xử lý">Pipeline Stage</th>
+                      <th data-vi="Động cơ AI">Engine</th>
+                      <th class="hide-sm" data-vi="Đầu ra">Output</th>
+                      <th style="text-align:right" data-vi="Trạng thái">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><b>Original Ad Soundtrack</b><span class="sub">120 BPM · Royalty-free commercial master</span></td>
+                      <td>VibeChord · ACE-Step 1.5</td>
+                      <td class="hide-sm">M4A + Beat Map</td>
+                      <td class="num"><span class="status status--ok">Ready</span></td>
+                    </tr>
+                    <tr>
+                      <td><b>Viral Reel V024 · Beat-Sync</b><span class="sub">4-criteria script judge · -14 LUFS · Neural TTS</span></td>
+                      <td>NEO-ULTRA · FFT 36-Band</td>
+                      <td class="hide-sm">9:16 H.264 + CAPI</td>
+                      <td class="num"><span class="status status--run">Rendering</span></td>
+                    </tr>
+                    <tr>
+                      <td><b>Multi-Tenant Page &amp; Inbox</b><span class="sub">Sandboxed LLM · Catalog RAG · Pending Order</span></td>
+                      <td>Paxneo Social · pgvector</td>
+                      <td class="hide-sm">FB · IG · WhatsApp</td>
+                      <td class="num"><span class="status status--ok">Autonomous</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
-        <p data-en="Tells you which credit card to swipe today for the longest interest-free period, and reminds you before every due date.">Cho biết hôm nay nên quẹt thẻ tín dụng nào để được nhiều ngày miễn lãi nhất, và nhắc bạn trước mỗi hạn thanh toán.</p>
-        <ul>
-          <li data-en="Ranks your cards by interest-free days">Xếp hạng thẻ theo số ngày miễn lãi</li>
-          <li data-en="Reminders 7 days before each due date">Nhắc trước hạn thanh toán 7 ngày</li>
-          <li data-en="Reads dates from statement PDFs on your iPhone">Đọc ngày từ PDF sao kê ngay trên iPhone</li>
-        </ul>
-        <div class="cta">
-          <a href="/memcredit" class="btn btn-primary btn-sm" data-en="Learn more">Tìm hiểu thêm</a>
-          <a href="/memcredit/support" class="btn btn-ghost btn-sm" data-en="Support">Hỗ trợ</a>
-        </div>
-      </article>
-      <article class="app">
-        <div class="app-top">
-          <img src="/wifimeter/img/icon.png" alt="WiFi Meter">
-          <div>
-            <h3>WiFi Meter</h3>
-            <div class="tags"><span class="tag">Mac</span><span class="tag" data-en="Free">Miễn phí</span><span class="tag wait" data-en="Waiting for App Store review">Đang chờ Apple duyệt</span></div>
+
+        <!-- Floating card 1: NEO-ULTRA Script Judge & Ads -->
+        <div class="float-card float-card--ultra ui-card ui">
+          <div class="ui-card__head"><span><b>NEO-ULTRA</b> · Script Judge</span><span class="pill-brand">Meta CAPI</span></div>
+          <div class="ui-card__body">
+            <div class="score-row"><b>9.4<span style="font-size:16px;color:var(--text-3)">/10</span></b><span>HOOK · ACTION · PACE</span></div>
+            <div class="ui-bar ui-bar--ok"><i style="width:94%"></i></div>
+            <dl class="kv">
+              <dt data-vi="Khớp nhịp nhạc">Beat-Sync DSP</dt><dd>36-band FFT · ≤40 ms</dd>
+              <dt data-vi="Giọng đọc AI">Neural Voice</dt><dd>25+ voices · -14 LUFS</dd>
+              <dt data-vi="Đo đơn chuyển đổi">Attribution</dt><dd>V024 → SHA-256 Purchase</dd>
+            </dl>
           </div>
         </div>
-        <p data-en="Shows your Wi-Fi signal in dBm right in the Mac menu bar, so you can find weak spots and fix slow connections.">Hiện độ mạnh sóng WiFi theo dBm ngay trên thanh menu Mac, giúp bạn tìm chỗ sóng yếu và xử lý mạng chậm.</p>
-        <ul>
-          <li data-en="Live signal, noise and a 5-minute chart">Sóng, nhiễu và biểu đồ 5 phút theo thời gian thực</li>
-          <li data-en="Scans nearby networks and crowded channels">Quét mạng xung quanh và kênh bị chen</li>
-          <li data-en="Tests your real Internet speed">Đo tốc độ Internet thực tế</li>
-        </ul>
-        <div class="cta">
-          <a href="/wifimeter" class="btn btn-primary btn-sm" data-en="Learn more">Tìm hiểu thêm</a>
-          <a href="/wifimeter/support" class="btn btn-ghost btn-sm" data-en="Support">Hỗ trợ</a>
+
+        <!-- Floating card 2: VibeChord Generative Audio -->
+        <div class="float-card float-card--vibe ui-card ui">
+          <div class="ui-card__head"><span><b>VibeChord</b> · Audio AI</span><span class="pill-accent">0% Strike</span></div>
+          <div class="ui-card__body">
+            <div class="mono-label" data-vi="Nhạc quảng cáo gốc · ACE-Step 1.5">Original Ad Track · ACE-Step 1.5</div>
+            <div class="waveform">
+              <i style="height:32%"></i><i style="height:56%" class="on"></i><i style="height:82%" class="hi"></i><i style="height:48%" class="on"></i>
+              <i style="height:68%" class="on"></i><i style="height:95%" class="hi"></i><i style="height:60%" class="on"></i><i style="height:40%"></i>
+              <i style="height:74%" class="on"></i><i style="height:88%" class="hi"></i><i style="height:52%" class="on"></i><i style="height:36%"></i>
+              <i style="height:78%" class="on"></i><i style="height:92%" class="hi"></i><i style="height:64%" class="on"></i><i style="height:44%"></i>
+            </div>
+            <dl class="kv">
+              <dt data-vi="Hợp âm &amp; Tông">Key &amp; Tempo</dt><dd>C Major · 120 BPM</dd>
+              <dt data-vi="Giao tiếp Agent">Agent API</dt><dd>vibechord-mcp · M4A</dd>
+            </dl>
+          </div>
         </div>
-      </article>
-    </div>
-  </div></section>
+      </div>
 
-  <section><div class="wrap">
-    <div class="sec-h"><h2 data-en="How we build apps">Cách chúng tôi làm ứng dụng</h2></div>
-    <div class="privacy">
-      <div class="pv"><div class="ic">🎁</div><b data-en="Free">Miễn phí</b><span data-en="No paywalls">Không thu phí</span></div>
-      <div class="pv"><div class="ic">📵</div><b data-en="No ads">Không quảng cáo</b><span data-en="No tracking either">Không theo dõi</span></div>
-      <div class="pv"><div class="ic">📱</div><b data-en="On your device">Dữ liệu trên máy</b><span data-en="Nothing is uploaded">Không gửi đi đâu</span></div>
-      <div class="pv"><div class="ic">🚫</div><b data-en="No account">Không tài khoản</b><span data-en="Open and use">Mở là dùng</span></div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="final"><div class="wrap"><div class="box">
-    <h2 data-en="Ideas or feedback?">Có ý tưởng hay góp ý?</h2>
-    <p data-en="We read every email and reply within a few days.">Chúng tôi đọc mọi email và trả lời trong vài ngày.</p>
-    <a href="mailto:support@paxneo.net" class="btn btn-primary">support@paxneo.net</a>
-  </div></div></section>
+  <!-- Product & App Directory Hub (High-Visibility Discovery) -->
+  <section class="section" id="products-hub">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-vi="Tất cả nền tảng AI &amp; ứng dụng của Paxneo">All Paxneo AI platforms &amp; native apps</h2>
+        <div class="side"><p data-vi="Truy cập nhanh toàn bộ hệ sinh thái sản phẩm AI đám mây và các ứng dụng di động / macOS của Paxneo LLC.">Quick access to our full portfolio of applied cloud AI platforms and native mobile &amp; macOS applications.</p></div>
+      </div>
+
+      <div class="hub-band">
+        <div>
+          <div class="hub-group__head">
+            <h3 data-vi="Nền tảng AI (Cloud &amp; Speech)">AI Platforms</h3>
+            <span class="mono-label">4 Products · Commerce · Video · Audio · Speech</span>
+          </div>
+          <div class="hub-grid">
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <span class="nav-dd__icon nav-dd__icon--mint"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v6A1.5 1.5 0 0 1 13.5 12H7l-3.5 3v-3H4.5A1.5 1.5 0 0 1 3 10.5v-6z"/></svg></span>
+                  <div><h4>Paxneo Social</h4><span data-vi="Thương mại AI 24/7">Social Commerce AI</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--live">Live</span>
+              </div>
+              <p data-vi="Điều phối đa Fanpage cô lập theo tenant, CSKH &amp; chốt đơn Messenger/WhatsApp 24/7 với pgvector RAG.">Multi-tenant autonomous brand page ops &amp; 24/7 Messenger/WhatsApp AI sales agent with pgvector RAG.</p>
+              <div class="hub-card__foot">
+                <a href="/paxneo-social" class="link-arrow"><span data-vi="Xem chi tiết">Explore</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">EU Art. 50</span>
+              </div>
+            </article>
+
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <span class="nav-dd__icon nav-dd__icon--brand"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7.5 6.8l4 2.2-4 2.2V6.8z"/></svg></span>
+                  <div><h4>NEO-ULTRA</h4><span data-vi="Video Viral &amp; Meta Ads">Video &amp; Ad Engine</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--live">v1.0</span>
+              </div>
+              <p data-vi="AI Script Judge 4 tiêu chí, dựng video khớp beat FFT 36 dải tần, lồng tiếng TTS &amp; đo đơn Meta CAPI.">4-criteria AI Script Judge, 36-band FFT beat-sync video compositor, neural TTS &amp; Meta CAPI ads.</p>
+              <div class="hub-card__foot">
+                <a href="/neo-ultra" class="link-arrow"><span data-vi="Xem chi tiết">Explore</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">macOS + Cloud</span>
+              </div>
+            </article>
+
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <span class="nav-dd__icon nav-dd__icon--lime"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13V4l8-1.5V11"/><circle cx="5" cy="13" r="2"/><circle cx="13" cy="11" r="2"/></svg></span>
+                  <div><h4>VibeChord</h4><span data-vi="Nhạc &amp; Vocal AI gốc">Generative Audio AI</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--accent">Beta</span>
+              </div>
+              <p data-vi="Sáng tác nhạc &amp; giọng hát AI 100% sạch bản quyền bằng ACE-Step 1.5, Swift DSP và MCP Server.">Copyright-safe music &amp; AI singing powered by ACE-Step 1.5 diffusion, native Swift DSP, and MCP.</p>
+              <div class="hub-card__foot">
+                <a href="/vibechord" class="link-arrow"><span data-vi="Xem chi tiết">Explore</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">ACE-Step 1.5</span>
+              </div>
+            </article>
+
+            <article class="hub-card hub-card--highlight reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <img src="/assets/img/rumpelo-icon.svg" alt="Rumpelo" width="40" height="40">
+                  <div><h4>Rumpelo</h4><span data-vi="Luyện phát âm tiếng Đức AI">German Speech AI</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span>
+              </div>
+              <p data-vi="App di động chấm phát âm tiếng Đức từng âm vị IPA (ä/ö/ü, ch, r) chạy Azure AI Speech (de-DE) &amp; Azure OpenAI.">Mobile German pronunciation coach with IPA phoneme scoring powered by Azure AI Speech (de-DE) &amp; Azure OpenAI.</p>
+              <div class="hub-card__foot">
+                <a href="/rumpelo" class="link-arrow"><span data-vi="Chi tiết">Overview</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <a href="https://rumpelo.com" target="_blank" rel="noopener" class="ext-pill">rumpelo.com ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <div class="hub-group__head">
+            <h3 data-vi="Ứng dụng Di động &amp; macOS">Mobile &amp; macOS Apps</h3>
+            <a href="#apps" class="link-arrow"><span data-vi="Xem đầy đủ Apple Apps">All native apps</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="hub-grid">
+            <article class="hub-card hub-card--highlight reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <img src="/assets/img/rumpelo-icon.svg" alt="Rumpelo" width="40" height="40">
+                  <div><h4>Rumpelo</h4><span>iOS &amp; Android</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span>
+              </div>
+              <p data-vi="Trợ lý luyện phát âm tiếng Đức chuyên sâu (A1–C1, Goethe/TELC) chấm âm vị IPA thời gian thực.">ELSA-style German pronunciation &amp; phonetics mobile app (A1–C1, Goethe/TELC speaking drills).</p>
+              <div class="hub-card__foot">
+                <a href="https://rumpelo.com" target="_blank" rel="noopener" class="link-arrow"><span>rumpelo.com</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+                <a href="/rumpelo" class="mono faint" data-vi="Kiến trúc">Specs</a>
+              </div>
+            </article>
+
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <img src="/memcredit/img/icon.png" alt="MemCredit" width="40" height="40" loading="lazy">
+                  <div><h4>MemCredit</h4><span>iPhone · iOS 17+</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--live">App Store</span>
+              </div>
+              <p data-vi="Theo dõi chu kỳ sao kê thẻ tín dụng, nhắc hạn thanh toán thông minh, 100% lưu cục bộ trên máy.">Credit card statement cycles, payment reminders &amp; spend clarity — 100% on-device privacy.</p>
+              <div class="hub-card__foot">
+                <a href="/memcredit" class="link-arrow"><span data-vi="Xem ứng dụng">View app</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">Free</span>
+              </div>
+            </article>
+
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <img src="/wifimeter/img/icon.png" alt="WiFi Meter" width="40" height="40" loading="lazy">
+                  <div><h4>WiFi Meter</h4><span>macOS · Menu Bar</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--live">App Store</span>
+              </div>
+              <p data-vi="Giám sát tốc độ tải lên/xuống trực tiếp trên thanh menu macOS, siêu nhẹ, không theo dõi.">Lightweight real-time upload/download throughput right in your macOS menu bar.</p>
+              <div class="hub-card__foot">
+                <a href="/wifimeter" class="link-arrow"><span data-vi="Xem ứng dụng">View app</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">Native Swift</span>
+              </div>
+            </article>
+
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <img src="/hp-printer-driver-macos/img/icon.png" alt="HP 10x Driver" width="40" height="40" loading="lazy">
+                  <div><h4>HP 10x Driver</h4><span>macOS · Universal</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--live">Notarized</span>
+              </div>
+              <p data-vi="Bộ cài 1 chạm đã công chứng Apple cho máy in HP Laser 103/107/108 trên Mac Apple Silicon &amp; Intel.">Apple-Notarized one-click CUPS driver installer for USB HP Laser 103/107/108 on macOS.</p>
+              <div class="hub-card__foot">
+                <a href="/hp-printer-driver-macos" class="link-arrow"><span data-vi="Tải miễn phí">Download</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">GPL-2.0</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech & Ecosystem Strip -->
+  <section class="strip">
+    <div class="container">
+      <p><b data-vi="Một hệ sinh thái AI khép kín, từ âm thanh đến đơn hàng và giáo dục ngôn ngữ.">Applied AI software spanning social commerce, video, music, and German phonetics.</b> <span class="faint" data-vi="Chạy thực tế trên hạ tầng đa tenant và ứng dụng bản địa Apple.">Production-tested across multi-tenant pipelines and native mobile/macOS apps.</span></p>
+      <div class="strip-row">
+        <span>Paxneo Social</span><span>NEO-ULTRA</span><span>VibeChord</span><span>Rumpelo</span><span>Azure AI Speech</span><span>NVIDIA Inception</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closed-Loop Overview -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-vi="Ba trụ cột AI nối thành một vòng tăng trưởng khép kín">Three AI pillars connected in one closed revenue loop</h2>
+        <div class="side"><p data-vi="Thay vì ghép rời rạc các công cụ bên ngoài, Paxneo đồng bộ sáng tác nhạc không bản quyền, sản xuất video quảng cáo và chăm sóc khách hàng chốt đơn trong cùng một dòng dữ liệu.">Instead of stitching disconnected tools together, Paxneo unifies copyright-safe music synthesis, viral video production, paid ad attribution, and 24/7 conversational sales in one measurable pipeline.</p></div>
+      </div>
+      <div class="loop-grid">
+        <div class="loop-card reveal">
+          <div class="loop-card__step"><span>01 · GENERATIVE AUDIO</span><span class="tag tag--accent">Zero Copyright Strike</span></div>
+          <h3>VibeChord</h3>
+          <p data-vi="Tự động phân tích tông/hợp âm, viết lời đúng thanh điệu Bằng/Trắc, sinh nhạc nền và giọng hát gốc bằng mô hình diffusion ACE-Step 1.5 qua giao thức MCP để ghép thẳng vào video quảng cáo.">Composes original commercial soundtracks, chord progressions, and multilingual AI vocals using ACE-Step 1.5 diffusion synthesis and native Swift DSP, exposed via MCP for zero-strike video ads.</p>
+          <div class="loop-card__foot"><span class="mono faint">ACE-Step 1.5 · Swift · MCP</span><a href="/vibechord" class="link-arrow"><span data-vi="Chi tiết">Explore</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+        <div class="loop-card reveal">
+          <div class="loop-card__step"><span>02 · VIDEO &amp; AD ENGINE</span><span class="tag tag--live"><span class="dot"></span>Production</span></div>
+          <h3>NEO-ULTRA</h3>
+          <p data-vi="Phân tích clip viral, chấm điểm kịch bản theo 4 tiêu chí điện ảnh AI, dựng video tự khớp nhịp nhạc bằng FFT 36 dải tần, lồng tiếng Neural TTS và chạy quảng cáo Meta gắn mã đo đơn CAPI.">Deconstructs high-performing videos, scores scripts on 4 cinematic criteria, edits cuts to VibeChord beats with 36-band FFT spectral-flux DSP, adds neural dubbing, and launches Meta CAPI ad campaigns.</p>
+          <div class="loop-card__foot"><span class="mono faint">FFT DSP · TTS · Meta API</span><a href="/neo-ultra" class="link-arrow"><span data-vi="Chi tiết">Explore</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+        <div class="loop-card reveal">
+          <div class="loop-card__step"><span>03 · AUTONOMOUS COMMERCE</span><span class="tag tag--live"><span class="dot"></span>Multi-Tenant</span></div>
+          <h3>Paxneo Social</h3>
+          <p data-vi="Tự động vận hành đa Fanpage cô lập theo tenant, kiểm duyệt thương hiệu, học từ số liệu tương tác 14 ngày để tự đăng bài, và trực Messenger/WhatsApp 24/7 tư vấn đúng tồn kho, chốt đơn tự động.">Runs isolated multi-tenant brand pages with sandboxed LLM guardrails, graduates to autonomous publishing at ≥90% approval, and operates a 24/7 catalog-grounded AI sales agent compliant with EU AI Act Art. 50.</p>
+          <div class="loop-card__foot"><span class="mono faint">Sandboxed AI · pgvector</span><a href="/paxneo-social" class="link-arrow"><span data-vi="Chi tiết">Explore</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Flagship AI Platforms Interactive Explorer -->
+  <section class="section" id="platforms">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-vi="Các nền tảng AI chủ lực">Flagship AI platforms</h2>
+        <div class="side"><p data-vi="Thiết kế cho đội ngũ thương mại điện tử, thương hiệu bán lẻ và nhà sáng tạo muốn tự động hóa toàn trình với độ tin cậy cao.">Engineered for e-commerce brands, retail teams, and performance marketers scaling content, video ads, and conversational sales.</p></div>
+      </div>
+
+      <div class="explorer" data-explorer>
+        <div class="explorer-list">
+          <div class="explorer-item is-open">
+            <button aria-expanded="true">Paxneo Social<span class="pm"></span></button>
+            <div class="panel">
+              <p data-vi="Bộ máy tự động chăm sóc đa Fanpage, chăm sóc khách hàng và chốt đơn 24/7 với cơ chế khoá công cụ AI chống prompt injection và tự đánh giá chất lượng theo chu kỳ 14 ngày.">Multi-tenant autonomous page operations, 24/7 omnichannel customer care, and order closing backed by prompt-injection sandboxing and live catalog retrieval.</p>
+              <ul class="ticks">
+                <li data-vi="Cô lập hoàn toàn theo từng tenant: lịch đăng, persona, câu cấm và kho dữ liệu riêng">Strict per-tenant isolation for personas, compliance rules, and publishing calendars</li>
+                <li data-vi="Tự nâng cấp sang chế độ tự đăng khi đạt ≥90% duyệt tay &amp; reach tăng trưởng 14 ngày">Progressive autonomy: graduates from human approval to auto-publish at ≥90% 14-day quality gate</li>
+                <li data-vi="Trợ lý Messenger &amp; WhatsApp kết nối catalog, tạo đơn chờ duyệt và tuân thủ EU AI Act Điều 50">24/7 Messenger &amp; WhatsApp AI sales agent with catalog sync and EU AI Act Article 50 disclosure</li>
+              </ul>
+              <div class="tags"><span class="tag">Multi-Tenant SaaS</span><span class="tag">Catalog RAG</span><span class="tag tag--live"><span class="dot"></span><span data-vi="Đang vận hành thực tế">Live in Production</span></span></div>
+              <div class="btn-row">
+                <a href="/paxneo-social" class="btn btn-primary btn-sm" data-vi="Xem kiến trúc Paxneo Social">Explore Paxneo Social</a>
+                <a href="mailto:thanh@paxneo.net?subject=Paxneo%20Social%20Demo" class="btn btn-secondary btn-sm" data-vi="Yêu cầu Demo">Request Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="explorer-item">
+            <button aria-expanded="false">NEO-ULTRA<span class="pm"></span></button>
+            <div class="panel">
+              <p data-vi="Hệ thống phân tích kịch bản viral, sản xuất video đa mô hình khớp nhịp nhạc, lồng tiếng Neural TTS và triển khai quảng cáo chuyển đổi Meta khép kín.">End-to-end viral script analyzer, multimodal video production factory, spectral-flux beat-sync compositor, and closed-loop Meta Ads &amp; Conversions API engine.</p>
+              <ul class="ticks">
+                <li data-vi="AI Script Judge chấm 10 điểm theo 4 tiêu chí điện ảnh và tự tinh chỉnh hook 3 giây đầu">4-criteria AI Script Judge evaluating 3-second hooks, visual filmability, conflict, and pacing</li>
+                <li data-vi="Tự dò beat 36 dải tần log (FFT + quy hoạch động), cắt cảnh trúng nhịp &amp; chuẩn âm -14 LUFS">36-band log-frequency FFT beat-sync engine with silence-aware cuts and -14 LUFS mastering</li>
+                <li data-vi="Quảng cáo Meta Marketing API v26.0 (mặc định Tạm dừng) + đo đơn CAPI băm SHA-256 PII">Meta Marketing API v26.0 campaign launcher with spend safeguards and SHA-256 CAPI Purchase attribution</li>
+              </ul>
+              <div class="tags"><span class="tag">macOS + Cloud</span><span class="tag">Video Intelligence</span><span class="tag tag--live"><span class="dot"></span><span data-vi="Bản v1.0 đã đóng gói">v1.0 Shipped</span></span></div>
+              <div class="btn-row">
+                <a href="/neo-ultra" class="btn btn-primary btn-sm" data-vi="Xem kiến trúc NEO-ULTRA">Explore NEO-ULTRA</a>
+                <a href="mailto:thanh@paxneo.net?subject=NEO-ULTRA%20Demo" class="btn btn-secondary btn-sm" data-vi="Yêu cầu Demo">Request Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="explorer-item">
+            <button aria-expanded="false">VibeChord<span class="pm"></span></button>
+            <div class="panel">
+              <p data-vi="Động cơ sáng tác nhạc &amp; giọng hát AI không bản quyền chạy ACE-Step 1.5 và Swift DSP, tích hợp MCP Server để tự động xuất nhạc nền thương mại ghép vào video quảng cáo.">Copyright-safe generative music and AI vocal studio combining native Swift DSP, real-time chord analysis, ACE-Step 1.5 diffusion synthesis, and an MCP server for automated ad video soundtracks.</p>
+              <ul class="ticks">
+                <li data-vi="Sáng tác bản phối đầy đủ &amp; giọng hát AI qua ACE-Step 1.5, 100% sạch bản quyền quảng cáo">Full-song synthesis and AI singing via ACE-Step 1.5 — 100% cleared for commercial social ads</li>
+                <li data-vi="Bộ phân tích hợp âm thời gian thực &amp; công cụ gieo vần Bằng/Trắc tiếng Việt, Anh, Tây Ban Nha">Real-time audio chord analysis, key-locked melody tools, and tonal VI/EN/ES rhyme engine</li>
+                <li data-vi="MCP Server (vibechord-mcp) cho phép AI agent tự tạo nhạc và xuất master .m4a theo kịch bản">Agent-native MCP server (vibechord-mcp) exporting beat-matched M4A masters into NEO-ULTRA</li>
+              </ul>
+              <div class="tags"><span class="tag">ACE-Step 1.5</span><span class="tag">Swift + MCP</span><span class="tag tag--accent">Copyright-Safe Audio</span></div>
+              <div class="btn-row">
+                <a href="/vibechord" class="btn btn-primary btn-sm" data-vi="Xem kiến trúc VibeChord">Explore VibeChord</a>
+                <a href="mailto:thanh@paxneo.net?subject=VibeChord%20Early%20Access" class="btn btn-secondary btn-sm" data-vi="Đăng ký Early Access">Early Access</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="explorer-item">
+            <button aria-expanded="false">Rumpelo<span class="pm"></span></button>
+            <div class="panel">
+              <p data-vi="Ứng dụng di động AI luyện phát âm tiếng Đức đến từng âm vị IPA (kiểu ELSA cho tiếng Đức), kết hợp Azure AI Speech Pronunciation Assessment (de-DE) và Azure OpenAI cho bài luyện nói từ A1 đến C1.">Mobile AI pronunciation coach for German learners, combining Azure AI Speech Pronunciation Assessment (de-DE) and Azure OpenAI for real-time IPA phoneme diagnostics and adaptive A1–C1 speaking drills.</p>
+              <ul class="ticks">
+                <li data-vi="Chấm điểm chi tiết từng âm khó của tiếng Đức: umlaut ä/ö/ü, âm ch (ich/ach-Laut), r và độ dài nguyên âm">Phoneme-level IPA feedback targeting German umlauts (ä/ö/ü), ich/ach-Laut, uvular r, and vowel length</li>
+                <li data-vi="Đánh giá Accuracy, Fluency, Prosody &amp; Completeness theo thời gian thực qua Azure AI Speech (de-DE)">Real-time Accuracy, Fluency, Prosody, and Completeness scoring via Azure AI Speech (de-DE)</li>
+                <li data-vi="Giọng mẫu bản xứ Azure Neural TTS (0.7x–1.0x) cùng đóng vai hội thoại A1–C1 &amp; luyện thi Goethe/TELC">Native Azure Neural TTS shadowing (0.7x–1.0x) plus adaptive Goethe/TELC and workplace roleplays</li>
+              </ul>
+              <div class="tags"><span class="tag">Azure AI Speech</span><span class="tag">German Phonetics</span><span class="tag tag--wait"><span class="dot"></span><span data-vi="Đang phát triển">In Development</span></span></div>
+              <div class="btn-row">
+                <a href="https://rumpelo.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">rumpelo.com ↗</a>
+                <a href="/rumpelo" class="btn btn-secondary btn-sm" data-vi="Xem kiến trúc Rumpelo">Explore Rumpelo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explorer-stage stage-grid" aria-hidden="true">
+          <!-- Stage 1: Paxneo Social -->
+          <div class="stage is-on">
+            <div class="ui-card ui" style="max-width:440px;margin:0 auto">
+              <div class="ui-card__head"><b>Paxneo Social · Tenant Control</b><span class="pill-ok">Autonomous</span></div>
+              <div class="ui-card__body" style="display:grid;gap:12px">
+                <div class="note-box note-box--accent" style="padding:12px 14px">
+                  <div class="mono-label">14-Day Quality Telemetry</div>
+                  <div style="font-size:15px;font-weight:500">94.2% first-pass approval · 0 factual rejections · +18% reach</div>
+                </div>
+                <dl class="kv" style="margin-top:0">
+                  <dt>Sandbox Policy</dt><dd>toolPermission: strict (deny all)</dd>
+                  <dt>Sales Channels</dt><dd>Messenger + WhatsApp (WAHA)</dd>
+                  <dt>Catalog Grounding</dt><dd>PostgreSQL pgvector + Live API</dd>
+                  <dt>Compliance</dt><dd>EU AI Act Art. 50 · Allowlisted Links</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <!-- Stage 2: NEO-ULTRA -->
+          <div class="stage">
+            <div class="ui-card ui" style="max-width:440px;margin:0 auto">
+              <div class="ui-card__head"><b>NEO-ULTRA · Viral Video &amp; Ad Loop</b><span class="pill-brand">9.4 / 10</span></div>
+              <div class="ui-card__body" style="display:grid;gap:12px">
+                <div class="note-box" style="padding:12px 14px">
+                  <div class="mono-label">4-Criteria AI Script Evaluation</div>
+                  <div style="font-size:14px;color:var(--text-2)">3s Hook 2.5/2.5 · Filmability 2.4/2.5 · Conflict 2.3/2.5 · Pacing 2.2/2.5</div>
+                </div>
+                <dl class="kv" style="margin-top:0">
+                  <dt>Beat-Sync Engine</dt><dd>36 log bands · Ellis DP tracker</dd>
+                  <dt>Neural Dubbing</dt><dd>25+ voices · WordBoundary ASS</dd>
+                  <dt>Ad Safety</dt><dd>Meta v26.0 · PAUSED + Spend Guard</dd>
+                  <dt>Attribution</dt><dd>Video Code V024 → CAPI SHA-256</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <!-- Stage 3: VibeChord -->
+          <div class="stage">
+            <div class="ui-card ui" style="max-width:440px;margin:0 auto">
+              <div class="ui-card__head"><b>VibeChord · Copyright-Safe Audio AI</b><span class="pill-accent">ACE-Step 1.5</span></div>
+              <div class="ui-card__body" style="display:grid;gap:12px">
+                <div class="waveform" style="height:44px;margin:2px 0">
+                  <i style="height:30%"></i><i style="height:55%" class="on"></i><i style="height:85%" class="hi"></i><i style="height:60%" class="on"></i>
+                  <i style="height:45%"></i><i style="height:92%" class="hi"></i><i style="height:70%" class="on"></i><i style="height:50%" class="on"></i>
+                  <i style="height:88%" class="hi"></i><i style="height:62%" class="on"></i><i style="height:40%"></i><i style="height:76%" class="on"></i>
+                  <i style="height:96%" class="hi"></i><i style="height:58%" class="on"></i><i style="height:35%"></i><i style="height:68%" class="on"></i>
+                </div>
+                <dl class="kv" style="margin-top:0">
+                  <dt>Audio Foundation</dt><dd>ACE-Step 1.5 Diffusion Singer</dd>
+                  <dt>Native DSP</dt><dd>Swift · AVFoundation · Accelerate</dd>
+                  <dt>Lyric Engine</dt><dd>Multilingual Tonal Rhymes (EN · VI · ES)</dd>
+                  <dt>Automation</dt><dd>vibechord-mcp → M4A Master</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <!-- Stage 4: Rumpelo -->
+          <div class="stage">
+            <div class="ui-card ui" style="max-width:440px;margin:0 auto">
+              <div class="ui-card__head"><b>Rumpelo · German Phonetics AI</b><span class="pill-brand">91 / 100</span></div>
+              <div class="ui-card__body" style="display:grid;gap:12px">
+                <div class="note-box" style="padding:12px 14px">
+                  <div class="mono-label">Azure AI Speech · de-DE Phoneme Check</div>
+                  <div style="font-size:14px;color:var(--text-2)">„Brötchen fürs Frühstück“ · ö 96% · ü 94% · ch [ç] 78%</div>
+                </div>
+                <dl class="kv" style="margin-top:0">
+                  <dt>Speech Engine</dt><dd>Azure AI Speech Pronunciation (de-DE)</dd>
+                  <dt>Reference Audio</dt><dd>Azure Neural TTS (Katja · Conrad)</dd>
+                  <dt>Dialogue Coach</dt><dd>Azure OpenAI · A1–C1 &amp; Goethe/TELC</dd>
+                  <dt>Target Platforms</dt><dd>iOS (SwiftUI) &amp; Android · Private Beta</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Live Product Showcase: VibeChord Studio -->
+      <div class="reveal" style="margin-top:56px">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px" data-vi="Giao diện sản phẩm thực tế · macOS Native">Live Product Interface · macOS Native</div>
+            <h3 style="font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600" data-vi="VibeChord Studio — Sáng tác nhạc &amp; giọng hát AI (ACE-Step 1.5) không bản quyền">VibeChord Studio — Copyright-Safe Generative Music &amp; AI Vocals (ACE-Step 1.5)</h3>
+          </div>
+          <a href="/vibechord" class="btn btn-secondary btn-sm"><span data-vi="Khám phá VibeChord">Explore VibeChord</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <figure style="margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 64px rgba(11,12,14,.14);background:#12141C">
+          <img src="/assets/img/vibechord-studio-en.png" alt="VibeChord macOS Studio interface showing C-G-Am-Fmaj7 chord stage, key-locked lead melody piano roll, ACE-Step 1.5 CUDA AI vocal renderer, and vibechord-mcp integration" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Engineering & GPU Cloud Architecture -->
+  <section class="section section--subtle" id="architecture">
+    <div class="container">
+      <p class="statement reveal"><span data-vi="Kiến trúc AI ứng dụng sẵn sàng cho hạ tầng GPU đám mây.">Applied AI engineering built for GPU cloud scale.</span> <span class="muted" data-vi="Từ suy luận diffusion âm nhạc ACE-Step 1.5, dựng video tăng tốc phần cứng đến RAG đa tenant, mọi thành phần đều được thiết kế để vận hành song song trên cụm NVIDIA GPU và AWS.">From open-weight ACE-Step 1.5 audio diffusion and hardware-accelerated video compositing to sandboxed multi-tenant LLM agents, our stack scales cleanly onto NVIDIA GPU clusters and AWS cloud services.</span></p>
+
+      <div class="fig-grid fig-grid--4">
+        <div class="fig reveal">
+          <span class="mono-label">Fig 0.1 · Generative Audio</span>
+          <div class="fig-art"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="16" y="20" width="88" height="50" rx="8"/><path d="M28 52V38M38 58V32M48 62V28M58 55V35M68 60V30M78 52V38M88 48V42" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="28" r="3" fill="#e4f55a"/></svg></div>
+          <h3 data-vi="Suy luận Diffusion Âm nhạc">Diffusion Audio Synthesis</h3>
+          <p data-vi="Triển khai ACE-Step 1.5 sinh nhạc &amp; vocal không bản quyền trên PyTorch/CUDA và TensorRT cho tải đa tenant.">Scaling ACE-Step 1.5 music and vocal generation with PyTorch/CUDA and TensorRT for concurrent ad rendering.</p>
+        </div>
+        <div class="fig reveal">
+          <span class="mono-label">Fig 0.2 · Video Intelligence</span>
+          <div class="fig-art"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="18" y="16" width="84" height="56" rx="8"/><path d="M18 30h84M48 44l18 9-18 9V44z" fill="#f1f9c2"/><path d="M30 23h10M46 23h10"/></svg></div>
+          <h3 data-vi="Dựng Video GPU &amp; FFT DSP">GPU Video &amp; FFT DSP</h3>
+          <p data-vi="Tăng tốc render 9:16 bằng NVIDIA NVENC/NVDEC kết hợp bộ dò nhịp 36 dải tần và Neural TTS.">Hardware-accelerated 9:16 compositing (NVENC/NVDEC), 36-band spectral-flux beat sync, and neural TTS dubbing.</p>
+        </div>
+        <div class="fig reveal">
+          <span class="mono-label">Fig 0.3 · Agent Security</span>
+          <div class="fig-art"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="34" y="14" width="52" height="62" rx="8"/><rect x="46" y="34" width="28" height="20" rx="4" fill="#f1f9c2"/><path d="M52 34v-6a8 8 0 0 1 16 0v6M60 41v6"/></svg></div>
+          <h3 data-vi="Cô lập AI Đa Tenant">Sandboxed Multi-Tenant AI</h3>
+          <p data-vi="Khoanh vùng dữ liệu ngoài chống prompt injection, cô lập quyền thực thi và tuân thủ EU AI Act Điều 50.">Strict tool-denied inference sandboxes, delimiter-guarded external data blocks, and EU AI Act Art. 50 transparency.</p>
+        </div>
+        <div class="fig reveal">
+          <span class="mono-label">Fig 0.4 · Cloud Backbone</span>
+          <div class="fig-art"><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2"><ellipse cx="60" cy="64" rx="34" ry="10"/><path d="M26 64V48M94 64V48"/><ellipse cx="60" cy="48" rx="34" ry="10"/><path d="M26 48V32M94 48V32"/><ellipse cx="60" cy="32" rx="34" ry="10" fill="#f1f9c2"/></svg></div>
+          <h3 data-vi="Hạ tầng Cloud &amp; Vector RAG">Cloud GPU &amp; Vector RAG</h3>
+          <p data-vi="Kiến trúc đám mây cho cụm GPU EC2, Amazon Bedrock, PostgreSQL pgvector, S3 và hàng đợi xử lý bất đồng bộ.">Cloud-native architecture targeting GPU compute instances, managed foundation models, PostgreSQL pgvector, and object storage.</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="mono-label">VibeChord</span><div class="v">ACE-Step</div><p data-vi="Mô hình diffusion sinh nhạc &amp; giọng hát không bản quyền">Open-weight diffusion music &amp; AI vocal engine</p></div>
+        <div class="metric"><span class="mono-label">NEO-ULTRA</span><div class="v">36 Bands</div><p data-vi="Phân tích phổ log FFT khớp nhịp nhạc sai số ≤40 ms">Log-frequency FFT beat tracking within ≤40 ms</p></div>
+        <div class="metric"><span class="mono-label">NEO-ULTRA</span><div class="v">4 Axes</div><p data-vi="Chấm điểm &amp; tự tối ưu kịch bản video viral 10 điểm">Automated 4-criteria viral script scoring &amp; refinement</p></div>
+        <div class="metric"><span class="mono-label">Paxneo Social</span><div class="v">≥90%</div><p data-vi="Ngưỡng duyệt tay 14 ngày trước khi tự động hoá đăng bài">14-day approval gate for autonomous page publishing</p></div>
+      </div>
+
+      <div class="inception-card reveal">
+        <div class="inception-card__copy">
+          <span class="mono-label">NVIDIA Inception Program</span>
+          <h3 data-vi="Paxneo LLC là thành viên chương trình NVIDIA Inception">Paxneo LLC is a member of the NVIDIA Inception program</h3>
+          <p data-vi="Là thành viên chương trình NVIDIA Inception dành cho các startup công nghệ tiên tiến, Paxneo LLC tối ưu hóa suy luận âm nhạc diffusion ACE-Step 1.5, dựng video tăng tốc GPU và tác nhân thương mại hội thoại trên hạ tầng GPU đám mây.">As a member of the NVIDIA Inception program, Paxneo LLC accelerates open-weight ACE-Step 1.5 audio diffusion, GPU-accelerated 9:16 video compositing, and sandboxed conversational commerce agents for scalable cloud deployment.</p>
+        </div>
+        <div class="inception-badge">
+          <img src="/assets/img/nvidia-inception-badge.svg" alt="NVIDIA Inception Program" width="176" height="76" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial SaaS Plans -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-vi="Các gói thương mại cho đội ngũ tăng trưởng">Commercial plans built for growing teams</h2>
+        <div class="side"><p data-vi="Hiện đang mở Early Access cho thương hiệu bán lẻ, đại lý và nhà sáng tạo nội dung. Mọi gói đều đi kèm quyền sử dụng thương mại sạch bản quyền.">Available now in guided Early Access for e-commerce brands and marketing teams. Commercial rights included for all generated audio and video assets.</p></div>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-card__head"><h3>Starter</h3><span class="tag" data-vi="Cửa hàng &amp; Creator">Single Brand</span></div>
+          <div class="price-amount"><b>$49</b><span data-vi="/ tháng">/ month</span></div>
+          <p data-vi="Dành cho chủ shop hoặc creator muốn tự động hóa 1 thương hiệu với nhạc sạch bản quyền.">For solo founders and single-brand stores automating daily content and ad creatives.</p>
+          <ul class="ticks">
+            <li data-vi="1 workspace Paxneo Social (Facebook &amp; Instagram)">1 Paxneo Social brand workspace (FB &amp; IG)</li>
+            <li data-vi="VibeChord xuất nhạc nền thương mại không bản quyền">VibeChord royalty-free commercial track exports</li>
+            <li data-vi="NEO-ULTRA chấm kịch bản &amp; dựng video beat-sync">NEO-ULTRA script judge &amp; beat-sync composer</li>
+          </ul>
+          <a href="mailto:thanh@paxneo.net?subject=Paxneo%20Starter%20Plan%20Early%20Access" class="btn btn-secondary btn-block" data-vi="Đăng ký Starter">Request Starter Access</a>
+        </div>
+
+        <div class="price-card price-card--featured reveal">
+          <div class="price-card__head"><h3>Growth</h3><span class="tag tag--accent" data-vi="Phổ biến nhất">Most Popular</span></div>
+          <div class="price-amount"><b>$149</b><span data-vi="/ tháng">/ month</span></div>
+          <p data-vi="Trọn bộ vòng khép kín cho đội ngũ chạy quảng cáo chuyển đổi và chốt đơn đa kênh 24/7.">Full closed-loop suite for scaling e-commerce brands running paid Reels and 24/7 AI sales.</p>
+          <ul class="ticks">
+            <li data-vi="Tối đa 5 tenant cô lập + chế độ tự đăng ≥90%">Up to 5 isolated tenants + autonomous publishing</li>
+            <li data-vi="Trợ lý CSKH &amp; chốt đơn Messenger/WhatsApp nối catalog">24/7 Messenger &amp; WhatsApp AI Sales Agent with catalog RAG</li>
+            <li data-vi="Quảng cáo Meta Marketing API + đo đơn CAPI SHA-256">Meta Marketing API + SHA-256 Conversions API attribution</li>
+            <li data-vi="Hàng đợi ưu tiên dựng nhạc ACE-Step 1.5 &amp; Neural TTS">Priority GPU queue for ACE-Step 1.5 audio &amp; Neural TTS</li>
+          </ul>
+          <a href="mailto:thanh@paxneo.net?subject=Paxneo%20Growth%20Plan%20Demo" class="btn btn-primary btn-block" data-vi="Đặt lịch Demo gói Growth">Request Growth Demo</a>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-card__head"><h3>Enterprise</h3><span class="tag" data-vi="Hạ tầng riêng">Dedicated Cloud</span></div>
+          <div class="price-amount"><b data-vi="Tuỳ chỉnh">Custom</b><span data-vi="/ hợp đồng năm">/ annual</span></div>
+          <p data-vi="Triển khai cụm GPU riêng, tích hợp ERP/CRM và tuỳ biến giọng thương hiệu cho hệ thống chuỗi.">Dedicated GPU inference clusters, custom CRM/ERP webhooks, and bespoke voice &amp; audio models.</p>
+          <ul class="ticks">
+            <li data-vi="Không giới hạn tenant, Page và tài khoản quảng cáo">Unlimited brand tenants, pages, and ad accounts</li>
+            <li data-vi="Triển khai VPC riêng trên AWS / cụm NVIDIA GPU">Dedicated VPC deployment on AWS &amp; NVIDIA GPU nodes</li>
+            <li data-vi="Tích hợp API/MCP tùy chỉnh &amp; SLA hỗ trợ trực tiếp">Custom MCP/API integrations &amp; direct engineering SLA</li>
+          </ul>
+          <a href="mailto:thanh@paxneo.net?subject=Paxneo%20Enterprise%20Inquiry" class="btn btn-secondary btn-block" data-vi="Liên hệ Enterprise">Contact Sales</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shipped Consumer & System Utilities (Proof of Shipping) -->
+  <section class="section section--subtle" id="apps">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-vi="Các ứng dụng iPhone &amp; Mac đã phát hành">Shipped apps for iPhone and Mac</h2>
+        <div class="side"><p data-vi="Bên cạnh các nền tảng AI đám mây, Paxneo LLC còn phát hành bộ ứng dụng bản địa miễn phí, tôn trọng quyền riêng tư trên Apple App Store và macOS.">Alongside our cloud AI platforms, Paxneo LLC ships free, privacy-first native utilities on the Apple App Store and macOS.</p></div>
+      </div>
+      <div class="product-cards">
+        <article class="pcard reveal">
+          <div class="pcard-body">
+            <div class="pcard-id">
+              <img src="/memcredit/img/icon.png" alt="MemCredit" width="44" height="44" loading="lazy">
+              <div><h3>MemCredit</h3><span>iPhone · App Store</span></div>
+            </div>
+            <p data-vi="Chọn thẻ tín dụng cho nhiều ngày miễn lãi nhất mỗi ngày, tự đọc ngày từ sao kê PDF trên iPhone và nhắc hạn trước 7 ngày.">Ranks credit cards by interest-free days, parses statement PDFs on-device, and reminds you 7 days before every due date.</p>
+            <div class="tags"><span class="tag tag--live"><span class="dot"></span>App Store</span><span class="tag" data-vi="Miễn phí">Free</span></div>
+          </div>
+          <div class="pcard-foot">
+            <a href="https://apps.apple.com/app/id6827220784" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-vi="Tải trên App Store">App Store</a>
+            <a href="/memcredit" class="btn btn-secondary btn-sm" data-vi="Chi tiết">Learn more</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal">
+          <div class="pcard-body">
+            <div class="pcard-id">
+              <img src="/wifimeter/img/icon.png" alt="WiFi Meter" width="44" height="44" loading="lazy">
+              <div><h3>WiFi Meter</h3><span>macOS · Mac App Store</span></div>
+            </div>
+            <p data-vi="Hiển thị sóng WiFi theo dBm ngay trên thanh menu Mac, biểu đồ nhiễu 5 phút, quét kênh ít bị chen và đo tốc độ Internet thực tế.">Live Wi-Fi signal in dBm in the Mac menu bar, 5-minute signal/noise chart, channel scanner, and real speed test.</p>
+            <div class="tags"><span class="tag tag--live"><span class="dot"></span>Mac App Store</span><span class="tag" data-vi="Miễn phí">Free</span></div>
+          </div>
+          <div class="pcard-foot">
+            <a href="https://apps.apple.com/app/id6836166741" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-vi="Tải trên Mac App Store">Mac App Store</a>
+            <a href="/wifimeter" class="btn btn-secondary btn-sm" data-vi="Chi tiết">Learn more</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal">
+          <div class="pcard-body">
+            <div class="pcard-id">
+              <img src="/hp-printer-driver-macos/img/icon.png" alt="HP 10x Printer Driver" width="44" height="44" loading="lazy">
+              <div><h3>HP 10x Driver</h3><span>macOS · Universal .dmg</span></div>
+            </div>
+            <p data-vi="Bộ cài 1 chạm đã công chứng Apple cho máy in HP Laser 103/107/108 trên macOS Apple Silicon &amp; Intel, sửa triệt để lỗi Offline.">Apple-Notarized one-click open-source hp10x CUPS driver installer for USB HP Laser 103/107/108 printers on Apple Silicon and Intel Macs.</p>
+            <div class="tags"><span class="tag tag--live"><span class="dot"></span>Notarized</span><span class="tag">GPL-2.0</span></div>
+          </div>
+          <div class="pcard-foot">
+            <a href="/hp-printer-driver-macos/downloads/HP-10x-Printer-Driver-macOS-v1.0.0-Universal.dmg" download class="btn btn-primary btn-sm" data-vi="Tải miễn phí">Download</a>
+            <a href="/hp-printer-driver-macos" class="btn btn-secondary btn-sm" data-vi="Chi tiết">Learn more</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container cta-band">
+      <div>
+        <h2 data-vi="Sẵn sàng tự động hóa nội dung, video và đơn hàng?">Ready to automate your audio, video, and social commerce?</h2>
+        <p class="body-xl" data-vi="Liên hệ trực tiếp đội ngũ kỹ sư Paxneo LLC để trải nghiệm demo Paxneo Social, NEO-ULTRA và VibeChord.">Talk directly with the Paxneo LLC engineering team to schedule a live walkthrough of Paxneo Social, NEO-ULTRA, and VibeChord.</p>
+        <div class="btn-row">
+          <a href="mailto:thanh@paxneo.net?subject=Paxneo%20AI%20Demo%20%26%20Partnership" class="btn btn-primary">thanh@paxneo.net</a>
+          <a href="/about" class="btn btn-secondary" data-vi="Về Paxneo LLC">About Paxneo LLC</a>
+        </div>
+      </div>
+      <ol class="flow" aria-hidden="true">
+        <li class="is-done"><i>01</i><span data-vi="Tạo nhạc sạch bản quyền">Compose audio</span></li>
+        <li class="is-done"><i>02</i><span data-vi="Dựng video khớp beat">Render beat-sync</span></li>
+        <li class="is-on"><i>03</i><span data-vi="Chạy ads &amp; chốt đơn AI">Close sales 24/7</span></li>
+        <li><i>04</i><span data-vi="Tối ưu theo dữ liệu CAPI">Optimize via CAPI</span></li>
+      </ol>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <span>© 2026 Paxneo Tech</span>
-  <span><a href="/memcredit">MemCredit</a> · <a href="/wifimeter">WiFi Meter</a> · <a href="mailto:support@paxneo.net">support@paxneo.net</a></span>
-</div></footer>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo</span></a>
+        <p data-vi="Paxneo LLC phát triển nền tảng AI đa phương thức cho thương mại xã hội, video quảng cáo, âm nhạc không bản quyền và ứng dụng Apple.">Paxneo LLC builds applied multimodal AI platforms for social commerce, video marketing, and original audio, alongside native Apple utilities.</p>
+        <div class="footer-inception">
+          <img src="/assets/img/nvidia-inception-badge.svg" alt="NVIDIA Inception Program" width="136" height="59" loading="lazy">
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-vi="Nền tảng AI">AI Platforms</h4>
+        <ul>
+          <li><a href="/paxneo-social">Paxneo Social</a></li>
+          <li><a href="/neo-ultra">NEO-ULTRA</a></li>
+          <li><a href="/vibechord">VibeChord</a></li>
+          <li><a href="/rumpelo">Rumpelo</a></li>
+          <li><a href="/#pricing" data-vi="Bảng giá">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-vi="Ứng dụng Apple">Apple Apps</h4>
+        <ul>
+          <li><a href="/memcredit">MemCredit</a></li>
+          <li><a href="/wifimeter">WiFi Meter</a></li>
+          <li><a href="/hp-printer-driver-macos">HP 10x Driver</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-vi="Công ty &amp; Pháp lý">Company</h4>
+        <ul>
+          <li><a href="/about" data-vi="Về Paxneo LLC">About Paxneo LLC</a></li>
+          <li><a href="/privacy" data-vi="Chính sách bảo mật">Privacy Policy</a></li>
+          <li><a href="/terms" data-vi="Điều khoản dịch vụ">Terms of Service</a></li>
+          <li><a href="https://github.com/paxneo-llc" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/company/paxneo-llc" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="contact" data-vi="Liên hệ">Contact</h4>
+        <ul>
+          <li><a href="mailto:thanh@paxneo.net">thanh@paxneo.net</a></li>
+          <li><a href="mailto:support@paxneo.net">support@paxneo.net</a></li>
+          <li><button type="button" class="copy-email" data-copy="thanh@paxneo.net" data-vi="Sao chép email">Copy email</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Paxneo LLC · 30 N. Gould Street, Suite R, Sheridan, WY 82801, USA</span>
+      <nav><a href="/about" data-vi="Về công ty">About</a><a href="/privacy" data-vi="Bảo mật">Privacy</a><a href="/terms" data-vi="Điều khoản">Terms</a></nav>
+    </div>
+    <p class="footer-trademark">© 2026 NVIDIA, the NVIDIA logo, CUDA, NVIDIA Inception, and TensorRT are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</p>
+  </div>
+</footer>
 
-<script>
-  // Vietnamese is the markup default; English lives in data-en.
-  var nodes=document.querySelectorAll('[data-en]');
-  nodes.forEach(function(el){ el.setAttribute('data-vi', el.innerHTML); });
-  function setLang(l){
-    document.documentElement.lang=l;
-    nodes.forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
-    document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===l); });
-    try{ localStorage.setItem('paxneo_lang', l); }catch(e){}
-  }
-  var saved=null; try{ saved=localStorage.getItem('paxneo_lang'); }catch(e){}
-  var def=saved||((navigator.language||'vi').toLowerCase().indexOf('en')===0?'en':'vi');
-  document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang')); }); });
-  setLang(def);
-</script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HP 10x Printer Driver macOS – Hỗ trợ &amp; Xử lý sự cố | Paxneo</title>
+<meta name="description" content="Hướng dẫn cài đặt, in 2 mặt thủ công và khắc phục sự cố Offline / BUSY cho máy in HP Laser 103 / 107 / 108 trên macOS.">
+<link rel="canonical" href="https://paxneo.net/hp-printer-driver-macos/support">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label="Paxneo LLC"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-en="AI Platforms">Nền tảng AI</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel nav-dd__panel--wide" role="menu">
+          <div class="nav-dd__head"><span data-en="AI Software Suite">Hệ sinh thái AI</span><span>4</span></div>
+          <a href="/paxneo-social" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--mint"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v6A1.5 1.5 0 0 1 13.5 12H7l-3.5 3v-3H4.5A1.5 1.5 0 0 1 3 10.5v-6z"/></svg></span>
+            <span><span class="nav-dd__title">Paxneo Social <span class="nav-dd__pill nav-dd__pill--live">Live</span></span><span class="nav-dd__desc" data-en="Multi-tenant brand pages &amp; 24/7 AI sales">Vận hành đa Fanpage &amp; AI chốt đơn 24/7</span></span>
+          </a>
+          <a href="/neo-ultra" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--brand"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7.5 6.8l4 2.2-4 2.2V6.8z"/></svg></span>
+            <span><span class="nav-dd__title">NEO-ULTRA <span class="nav-dd__pill nav-dd__pill--live">v1.0</span></span><span class="nav-dd__desc" data-en="Viral video intelligence, FFT beat-sync &amp; Meta CAPI">Phân tích video viral, dựng khớp beat &amp; Meta CAPI</span></span>
+          </a>
+          <a href="/vibechord" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--lime"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13V4l8-1.5V11"/><circle cx="5" cy="13" r="2"/><circle cx="13" cy="11" r="2"/></svg></span>
+            <span><span class="nav-dd__title">VibeChord <span class="nav-dd__pill nav-dd__pill--accent">Beta</span></span><span class="nav-dd__desc" data-en="ACE-Step 1.5 copyright-safe music &amp; AI vocals">Sáng tác nhạc &amp; vocal AI sạch bản quyền</span></span>
+          </a>
+          <a href="/rumpelo" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo <span class="nav-dd__pill nav-dd__pill--dev" data-en="In Dev">Đang phát triển</span></span><span class="nav-dd__desc" data-en="German pronunciation AI coach · Azure AI Speech">App AI luyện phát âm tiếng Đức · Azure AI Speech</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#products-hub" data-en="View all products →">Xem tất cả sản phẩm →</a>
+            <a href="https://rumpelo.com" target="_blank" rel="noopener">rumpelo.com ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-en="Apps">Ứng dụng</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel" role="menu">
+          <div class="nav-dd__head"><span data-en="Mobile &amp; macOS Apps">Ứng dụng Di động &amp; Mac</span><span>4</span></div>
+          <a href="https://rumpelo.com" target="_blank" rel="noopener" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo ↗ <span class="nav-dd__pill nav-dd__pill--dev" data-en="In Dev">Đang phát triển</span></span><span class="nav-dd__desc" data-en="iOS &amp; Android · German Pronunciation AI">iOS &amp; Android · Luyện phát âm tiếng Đức AI</span></span>
+          </a>
+          <a href="/memcredit" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/memcredit/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">MemCredit <span class="nav-dd__pill nav-dd__pill--live">iOS</span></span><span class="nav-dd__desc" data-en="Private credit card cycle &amp; bill tracker">Theo dõi sao kê &amp; hạn thanh toán thẻ tín dụng</span></span>
+          </a>
+          <a href="/wifimeter" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/wifimeter/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">WiFi Meter <span class="nav-dd__pill nav-dd__pill--live">macOS</span></span><span class="nav-dd__desc" data-en="Menu bar real-time internet speed monitor">Đo tốc độ mạng thời gian thực trên menu bar</span></span>
+          </a>
+          <a href="/hp-printer-driver-macos" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/hp-printer-driver-macos/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">HP 10x Driver <span class="nav-dd__pill">Free</span></span><span class="nav-dd__desc" data-en="Apple-Notarized HP Laser 103/107/108 installer">Bộ cài driver HP Laser 103/107/108 cho Mac</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#apps" data-en="Browse all apps →">Xem tất cả ứng dụng →</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/#architecture" data-en="Architecture">Kiến trúc AI</a>
+      <a href="/#pricing" data-en="Pricing">Bảng giá</a>
+      <a href="/about" data-en="About">Về công ty</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="langsw" role="group" aria-label="Language"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
+      <a href="/hp-printer-driver-macos#download" class="btn btn-primary btn-sm" data-en="Download">Tải xuống</a>
+      <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+  <div class="mobile-group" data-en="AI Platforms">Nền tảng AI</div>
+  <a href="/paxneo-social" class="mobile-sub"><span>Paxneo Social</span><span class="nav-dd__pill nav-dd__pill--live">Live</span></a>
+  <a href="/neo-ultra" class="mobile-sub"><span>NEO-ULTRA</span><span class="nav-dd__pill nav-dd__pill--live">v1.0</span></a>
+  <a href="/vibechord" class="mobile-sub"><span>VibeChord</span><span class="nav-dd__pill nav-dd__pill--accent">Beta</span></a>
+  <a href="/rumpelo" class="mobile-sub"><span>Rumpelo</span><span class="nav-dd__pill nav-dd__pill--dev" data-en="In Dev">Đang phát triển</span></a>
+  <div class="mobile-group" data-en="Mobile &amp; macOS Apps">Ứng dụng Di động &amp; Mac</div>
+  <a href="https://rumpelo.com" target="_blank" rel="noopener" class="mobile-sub"><span>rumpelo.com ↗</span><span class="nav-dd__pill nav-dd__pill--dev">iOS/Android</span></a>
+  <a href="/memcredit" class="mobile-sub"><span>MemCredit</span><span class="nav-dd__pill nav-dd__pill--live">iOS</span></a>
+  <a href="/wifimeter" class="mobile-sub"><span>WiFi Meter</span><span class="nav-dd__pill nav-dd__pill--live">macOS</span></a>
+  <a href="/hp-printer-driver-macos" class="mobile-sub"><span>HP 10x Driver</span><span class="nav-dd__pill">Free</span></a>
+  <div class="mobile-group" data-en="Company">Công ty</div>
+  <a href="/#architecture" class="mobile-sub" data-en="Architecture">Kiến trúc AI</a>
+  <a href="/#pricing" class="mobile-sub" data-en="Pricing">Bảng giá</a>
+  <a href="/about" class="mobile-sub" data-en="About Paxneo LLC">Về Paxneo LLC</a>
+  <a href="/hp-printer-driver-macos#download" class="btn btn-primary" data-en="Download">Tải xuống</a>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="doc-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Paxneo</a><span>/</span><a href="/hp-printer-driver-macos">HP 10x Printer Driver</a><span>/</span><span data-en="Support">Hỗ trợ</span></nav>
+      <div class="doc-meta"><span class="tag"><span data-en="Support">Hỗ trợ</span></span></div>
+      <h1 data-en="HP 10x Printer Driver – Support">HP 10x Printer Driver – Hỗ trợ</h1>
+      <p class="lead" data-en="Step-by-step setup, manual two-sided printing and troubleshooting for HP Laser 103 / 107 / 108 on macOS.">Hướng dẫn cài đặt, in 2 mặt thủ công và xử lý sự cố cho HP Laser 103 / 107 / 108 trên macOS.</p>
+      <div class="doc-bar">
+        <div class="who"><img src="/hp-printer-driver-macos/img/icon.png" alt="" width="28" height="28" style="border-radius:7px;box-shadow:0 0 0 1px rgba(11,12,14,.06)"><div><b>HP 10x Printer Driver</b><span data-en="Published by Paxneo LLC">Phát hành bởi Paxneo LLC</span></div></div>
+        <a href="mailto:support@paxneo.net" class="link-arrow">support@paxneo.net <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <div class="doc-grid">
+      <aside class="toc">
+        <span class="mono-label" data-en="On this page">Trong trang này</span>
+        <ol>
+          <li><a href="#sec-1" data-en="1. Installation">1. Cài đặt nhanh</a></li>
+          <li><a href="#sec-2" data-en="2. Manual two-sided printing">2. In 2 mặt thủ công</a></li>
+          <li><a href="#sec-3" data-en="3. Printer is Offline">3. Lỗi "Printer is offline"</a></li>
+          <li><a href="#sec-4" data-en="4. Job completed, nothing prints">4. Báo Completed nhưng không in</a></li>
+          <li><a href="#sec-5" data-en="5. USB hubs &amp; cables">5. Cáp &amp; USB Hub</a></li>
+          <li><a href="#sec-6" data-en="6. Uninstalling">6. Gỡ cài đặt</a></li>
+          <li><a href="#sec-7" data-en="7. Open-source license">7. Mã nguồn mở GPL-2.0</a></li>
+        </ol>
+        <div class="toc-card">
+          <b data-en="Need help?">Cần hỗ trợ?</b>
+          <p data-en="Use 'Copy Diagnostics' inside the app and email us.">Bấm "Copy chẩn đoán" trong app và gửi email cho chúng tôi.</p>
+          <a href="mailto:support@paxneo.net">support@paxneo.net</a>
+        </div>
+      </aside>
+      <article class="prose">
+        <div class="note-box">
+          <p data-en="Need help? Click &lt;strong&gt;Copy Diagnostics&lt;/strong&gt; inside HP 10x Printer Driver and send it to &lt;a href=&quot;mailto:support@paxneo.net&quot;&gt;support@paxneo.net&lt;/a&gt;.">Cần hỗ trợ? Bấm <strong>Copy chẩn đoán</strong> trong app HP 10x Printer Driver rồi gửi về <a href="mailto:support@paxneo.net">support@paxneo.net</a>.</p>
+        </div>
+
+        <h2 id="sec-1" data-en="1. Installation">1. Cài đặt nhanh</h2>
+        <ol>
+          <li data-en="Download &lt;a href=&quot;/hp-printer-driver-macos/downloads/HP-10x-Printer-Driver-macOS-v1.0.0-Universal.dmg&quot;&gt;HP-10x-Printer-Driver-macOS-v1.0.0-Universal.dmg&lt;/a&gt; and drag &lt;strong&gt;HP 10x Printer Driver.app&lt;/strong&gt; into Applications.">Tải <a href="/hp-printer-driver-macos/downloads/HP-10x-Printer-Driver-macOS-v1.0.0-Universal.dmg">HP-10x-Printer-Driver-macOS-v1.0.0-Universal.dmg</a> và kéo <strong>HP 10x Printer Driver.app</strong> vào thư mục Applications.</li>
+          <li data-en="Connect your HP Laser 103 / 107 / 108 printer directly to your Mac via USB and switch it on.">Cắm cáp USB máy in HP Laser 103 / 107 / 108 vào máy Mac và bật nguồn máy in.</li>
+          <li data-en="Open HP 10x Printer Driver and click &lt;strong&gt;Install Driver &amp; Add Printer (1-Click)&lt;/strong&gt;. Enter your Mac password or Touch ID when prompted.">Mở HP 10x Printer Driver và bấm <strong>Cài đặt Driver &amp; Thêm máy in (1 chạm)</strong>, nhập mật khẩu Mac hoặc Touch ID.</li>
+          <li data-en="Click &lt;strong&gt;Print Test Page Now (A4)&lt;/strong&gt; to verify the printer outputs a crisp sheet.">Bấm <strong>In trang thử ngay (A4)</strong> để xác nhận máy in ra giấy rõ nét.</li>
+        </ol>
+
+        <h2 id="sec-2" data-en="2. Manual two-sided printing">2. In 2 mặt thủ công</h2>
+        <p data-en="Because HP Laser 103/107/108 does not flip pages automatically, hp10x prints two-sided jobs in two passes:">Do dòng HP Laser 103/107/108 không tự đảo mặt giấy, driver hp10x hỗ trợ in 2 mặt thành 2 lượt chuẩn xác:</p>
+        <ol>
+          <li data-en="In the Print dialog (⌘P), open &lt;strong&gt;Printer Options / Printer Features&lt;/strong&gt; and pick &lt;strong&gt;Two-Sided Printing (Manual): Long Edge, Step 1: Backs&lt;/strong&gt;.">Trong hộp thoại In (⌘P), mở mục <strong>Printer Options / Printer Features</strong> → chọn <strong>Two-Sided Printing (Manual): Long Edge, Step 1: Backs</strong>.</li>
+          <li data-en="Take the printed stack from the output tray and place it straight into the input tray &lt;strong&gt;exactly as it lies&lt;/strong&gt; (face down, without flipping or rotating).">Lấy nguyên xấp giấy vừa in ở khay ra đặt thẳng vào khay nạp giấy <strong>giữ nguyên chiều</strong> (mặt úp xuống, không lật, không xoay đầu giấy).</li>
+          <li data-en="Print the same document again with &lt;strong&gt;Step 2: Fronts&lt;/strong&gt;.">In lại tài liệu đó với tùy chọn <strong>Step 2: Fronts</strong> để hoàn tất mặt còn lại.</li>
+        </ol>
+
+        <h2 id="sec-3" data-en="3. Printer is Offline">3. Lỗi "Printer is offline"</h2>
+        <p data-en="macOS sometimes launches &lt;code&gt;ippusbd&lt;/code&gt; to claim the printer's USB interface, blocking CUPS. Open HP 10x Printer Driver and click &lt;strong&gt;Fix Offline&lt;/strong&gt; — it disables the conflicting IPP-over-USB job for your printer's serial number, clears stuck jobs and re-enables the queue.">macOS đôi khi tự bật <code>ippusbd</code> chiếm quyền cổng USB khiến CUPS báo Offline. Hãy mở HP 10x Printer Driver và bấm nút <strong>Sửa lỗi Offline</strong> — app sẽ tự tắt xung đột IPP-over-USB đúng theo Serial máy in của bạn, xóa lệnh kẹt và bật lại hàng đợi.</p>
+
+        <h2 id="sec-4" data-en="4. Job completed, nothing prints">4. Báo Completed nhưng không in</h2>
+        <p data-en="If CUPS marks a job Completed, nothing feeds, and the printer's LED blinks, the printer firmware is holding a stuck non-SPL job (&lt;code&gt;STATUS:BUSY&lt;/code&gt;). Switch the printer off for 10 seconds, turn it back on, then print again.">Nếu hàng đợi báo Completed nhưng giấy không kéo và đèn máy in nháy liên tục, máy in đang kẹt trạng thái <code>STATUS:BUSY</code>. Hãy tắt nút nguồn máy in, đợi 10 giây rồi bật lại, sau đó in thử lại.</p>
+
+        <h2 id="sec-5" data-en="5. USB hubs &amp; cables">5. Cáp &amp; USB Hub</h2>
+        <p data-en="Unpowered or daisy-chained USB hubs can drop SPL print jobs silently. Plug the USB cable directly into your Mac (via a single USB-C to USB-B cable or adapter) or use a powered USB hub.">USB Hub không có nguồn rời hoặc nối chồng nhiều hub có thể làm rớt gói dữ liệu in. Hãy cắm trực tiếp vào máy Mac hoặc dùng hub có nguồn rời.</p>
+
+        <h2 id="sec-6" data-en="6. Uninstalling">6. Gỡ cài đặt</h2>
+        <p data-en="Click &lt;strong&gt;Uninstall Driver&lt;/strong&gt; inside HP 10x Printer Driver (or run &lt;code&gt;sudo /Library/Printers/hp10x/uninstall.sh&lt;/code&gt; in Terminal), then drag HP 10x Printer Driver.app from Applications to the Trash.">Bấm nút <strong>Gỡ driver hp10x</strong> ngay trong HP 10x Printer Driver (hoặc chạy <code>sudo /Library/Printers/hp10x/uninstall.sh</code> trong Terminal), sau đó kéo HP 10x Printer Driver.app từ Applications vào Thùng rác.</p>
+
+        <h2 id="sec-7" data-en="7. Open-source license">7. Mã nguồn mở GPL-2.0</h2>
+        <p data-en="The bundled &lt;code&gt;hp10x&lt;/code&gt; CUPS driver is open-source software by Jeffrey Flynn (&lt;a href=&quot;https://github.com/bkkflynnsta/hp10x-macos&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;bkkflynnsta/hp10x-macos&lt;/a&gt;), licensed under GNU GPL-2.0-or-later. Not affiliated with HP Inc.">Driver lõi <code>hp10x</code> là phần mềm mã nguồn mở của Jeffrey Flynn (<a href="https://github.com/bkkflynnsta/hp10x-macos" target="_blank" rel="noopener">bkkflynnsta/hp10x-macos</a>), phát hành theo giấy phép GNU GPL-2.0-or-later. Không liên kết với HP Inc.</p>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo</span></a>
+        <p data-en="Paxneo LLC builds focused apps for iPhone and Mac.">Paxneo LLC làm các ứng dụng gọn nhẹ cho iPhone và Mac.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Products">Sản phẩm</h4>
+        <ul><li><a href="/memcredit">MemCredit</a></li><li><a href="/wifimeter">WiFi Meter</a></li><li><a href="/hp-printer-driver-macos">HP 10x Printer Driver</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Support">Hỗ trợ</h4>
+        <ul><li><a href="/memcredit/support" data-en="MemCredit help">Hỗ trợ MemCredit</a></li><li><a href="/wifimeter/support" data-en="WiFi Meter help">Hỗ trợ WiFi Meter</a></li><li><a href="/hp-printer-driver-macos/support" data-en="HP 10x Driver help">Hỗ trợ HP 10x Driver</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Legal">Pháp lý</h4>
+        <ul><li><a href="/privacy" data-en="Privacy">Bảo mật</a></li><li><a href="/terms" data-en="Terms">Điều khoản</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="contact" data-en="Contact">Liên hệ</h4>
+        <ul><li><a href="mailto:support@paxneo.net">support@paxneo.net</a></li><li><a href="https://mail.google.com/mail/?view=cm&amp;to=support@paxneo.net" target="_blank" rel="noopener" data-en="Write via Gmail">Gửi qua Gmail</a></li><li><button type="button" class="copy-email" data-copy="support@paxneo.net" data-en="Copy email">Sao chép email</button></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HP 10x Printer Driver · Paxneo LLC</span>
+      <nav aria-label="HP 10x Printer Driver"><a href="/hp-printer-driver-macos/privacy" data-en="Privacy Policy">Chính sách bảo mật</a><a href="/hp-printer-driver-macos/support" data-en="Support">Hỗ trợ</a><a href="mailto:support@paxneo.net">support@paxneo.net</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=3" defer></script>
+</body>
+</html>

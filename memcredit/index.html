@@ -9,307 +9,373 @@
 <meta property="og:description" content="Chọn đúng thẻ để được lâu nhất, không bao giờ trễ hạn thanh toán. Dữ liệu chỉ nằm trên iPhone.">
 <meta property="og:url" content="https://paxneo.net/memcredit">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Paxneo LLC">
+<meta property="og:image" content="https://paxneo.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paxneo.net/og-image.png">
 <meta name="robots" content="index,follow">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="/memcredit/img/icon.png">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
-  :root{
-    --bg:#0a0a12;--bg-soft:#12121f;--card:#16162a;--line:rgba(255,255,255,.08);
-    --txt:#ECECF5;--muted:#9a9ab5;--violet:#7c5cff;--violet-2:#a78bff;--cyan:#22d3ee;
-    --green:#34d399;--amber:#fbbf24;--grad:linear-gradient(135deg,#7c5cff 0%,#22d3ee 100%);--radius:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-  header{position:sticky;top:0;z-index:20;background:rgba(10,10,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 22px}
-  .logo{font-weight:800;font-size:20px;letter-spacing:-.5px}
-  .logo .b{color:#1ba0e2}
-  .nav-r{display:flex;align-items:center;gap:18px}
-  .langsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
-  .langsw button{background:none;border:0;color:var(--muted);font-weight:700;font-size:12.5px;padding:7px 12px;cursor:pointer}
-  .langsw button.active{background:var(--grad);color:#0a0a12}
-
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;transition:transform .15s,opacity .15s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--grad);color:#0a0a12}
-  .btn-ghost{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.04)}
-
-  .hero{padding:72px 0 64px;position:relative}
-  .hero::before{content:"";position:absolute;inset:-120px 0 auto;height:520px;background:radial-gradient(600px 300px at 30% 30%,rgba(124,92,255,.22),transparent 70%),radial-gradient(500px 260px at 80% 20%,rgba(34,211,238,.16),transparent 70%);pointer-events:none}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
-  .pill{display:inline-block;border:1px solid rgba(167,139,255,.35);background:rgba(124,92,255,.1);color:var(--violet-2);padding:7px 16px;border-radius:999px;font-size:13.5px;font-weight:600;margin-bottom:24px}
-  .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-1.5px;margin-bottom:20px}
-  .hero p.lead{color:#cfcfe0;font-size:clamp(16px,2vw,19px);max-width:560px;margin-bottom:30px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .soon{color:var(--muted);font-size:14px;margin-top:14px}
-
-  /* Phone mockup of the Today screen */
-  .phone{width:300px;max-width:100%;margin:0 auto;aspect-ratio:9/19;border-radius:44px;padding:12px;background:#1c1c2e;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03)}
-  .screen{height:100%;border-radius:34px;background:#f5f5f8;color:#111;padding:44px 16px 16px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
-  .screen .t{font-size:24px;font-weight:800;letter-spacing:-.5px}
-  .screen .d{font-size:12px;color:#60646C;margin-top:-6px}
-  .best{background:#1A73E8;color:#fff;border-radius:16px;padding:14px}
-  .best small{font-size:11px;opacity:.85}
-  .best b{display:block;font-size:20px;margin:2px 0}
-  .best span{font-size:12px;font-weight:600}
-  .row{background:#fff;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.04)}
-  .row em{font-style:normal;color:#60646C;font-weight:500}
-  .label{font-size:10.5px;font-weight:700;color:#60646C;letter-spacing:.6px;margin-top:4px}
-
-  section{padding:72px 0}
-  .sec-h{text-align:center;max-width:680px;margin:0 auto 44px}
-  .sec-h h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;margin-bottom:12px}
-  .sec-h p{color:var(--muted);font-size:16.5px}
-
-  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .feat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(124,92,255,.14);margin-bottom:14px}
-  .feat h3{font-size:19px;margin-bottom:8px;letter-spacing:-.3px}
-  .feat p{color:#c3c3d6;font-size:15px}
-
-  .example{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto}
-  .case{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:var(--card)}
-  .case.good{border-color:rgba(52,211,153,.4)}
-  .case.bad{border-color:rgba(251,191,36,.35)}
-  .case .big{font-size:40px;font-weight:800;letter-spacing:-1px;margin:6px 0}
-  .case.good .big{color:var(--green)}
-  .case.bad .big{color:var(--amber)}
-  .case p{color:#c3c3d6;font-size:14.5px}
-  .note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
-
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .step{padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
-  .step .n{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:1px;margin-bottom:8px}
-  .step h3{font-size:17px;margin-bottom:6px}
-  .step p{color:#c3c3d6;font-size:14.5px}
-
-  .banks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
-  .bank{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14.5px}
-
-  .privacy{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .pv{text-align:center;padding:22px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
-  .pv b{display:block;font-size:16px;margin:8px 0 4px}
-  .pv span{color:var(--muted);font-size:13.5px}
-  .pv .ic{font-size:26px}
-
-  .faq{max-width:760px;margin:0 auto}
-  details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 20px;margin-bottom:12px}
-  summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;color:var(--muted)}
-  details[open] summary::after{content:"–"}
-  details p{color:#c3c3d6;font-size:15px;margin-top:10px}
-
-  .more-app{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .more-app img{width:72px;height:72px;border-radius:16px}
-  .more-app h3{font-size:20px;letter-spacing:-.3px;margin-bottom:4px}
-  .more-app p{color:#c3c3d6;font-size:15px}
-  @media (max-width:880px){ .more-app{grid-template-columns:auto 1fr} .more-app .btn{grid-column:1/-1;justify-content:center} }
-
-  .final{text-align:center}
-  .final .box{background:radial-gradient(500px 220px at 50% 0%,rgba(124,92,255,.25),transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;padding:52px 24px}
-  .final h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;margin-bottom:12px}
-  .final p{color:var(--muted);margin-bottom:24px}
-
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13.5px}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  footer a:hover{color:var(--txt)}
-
-  @media (max-width:880px){
-    .hero-grid{grid-template-columns:1fr}
-    .phone{width:260px}
-    .features,.compare{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr}
-    .privacy{grid-template-columns:1fr 1fr}
-  }
-
-  /* Shared site navigation */
-  .nav-links{display:flex;gap:22px}
-  .nav-links a{color:var(--muted);font-size:15px;font-weight:500;text-decoration:none}
-  .nav-links a:hover{color:var(--txt);text-decoration:none}
-  .nav-links a.active{color:var(--txt);font-weight:700}
-  @media (max-width:880px){
-    nav{height:auto;flex-wrap:wrap;row-gap:8px;padding-top:12px;padding-bottom:10px}
-    .nav-r{display:contents}
-    .langsw{margin-left:auto}
-    .nav-links{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
-    .nav-links a{font-size:14px}
-  }
+  /* Page-scoped gaps site.css does not cover yet (candidates for promotion). */
+  .page-memcredit .page-hero--left .btn-row{justify-content:flex-start}
+  .page-memcredit .strip h2+p{margin-top:8px}
+  .page-memcredit .cards+.note{margin-top:24px}
 </style>
 </head>
 <body>
-<header><nav>
-  <a href="/" class="logo">PAXNEO<span class="b">TECH</span></a>
-  <div class="nav-r">
-    <div class="nav-links">
-      <a href="/#apps" data-en="Apps">Ứng dụng</a>
-      <a href="/memcredit" class="active">MemCredit</a>
-      <a href="/wifimeter">WiFi Meter</a>
-      <a href="mailto:support@paxneo.net" data-en="Contact">Liên hệ</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label="Paxneo LLC">
+      <span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span>
+      <span>Paxneo</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-en="AI Platforms">Nền tảng AI</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel nav-dd__panel--wide" role="menu">
+          <div class="nav-dd__head"><span data-en="AI Software Suite">Hệ sinh thái AI</span><span>4</span></div>
+          <a href="/paxneo-social" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--mint"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v6A1.5 1.5 0 0 1 13.5 12H7l-3.5 3v-3H4.5A1.5 1.5 0 0 1 3 10.5v-6z"/></svg></span>
+            <span><span class="nav-dd__title">Paxneo Social <span class="nav-dd__pill nav-dd__pill--live">Live</span></span><span class="nav-dd__desc" data-en="Multi-tenant brand pages &amp; 24/7 AI sales">Vận hành đa Fanpage &amp; AI chốt đơn 24/7</span></span>
+          </a>
+          <a href="/neo-ultra" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--brand"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7.5 6.8l4 2.2-4 2.2V6.8z"/></svg></span>
+            <span><span class="nav-dd__title">NEO-ULTRA <span class="nav-dd__pill nav-dd__pill--live">v1.0</span></span><span class="nav-dd__desc" data-en="Viral video intelligence, FFT beat-sync &amp; Meta CAPI">Phân tích video viral, dựng khớp beat &amp; Meta CAPI</span></span>
+          </a>
+          <a href="/vibechord" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--lime"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13V4l8-1.5V11"/><circle cx="5" cy="13" r="2"/><circle cx="13" cy="11" r="2"/></svg></span>
+            <span><span class="nav-dd__title">VibeChord <span class="nav-dd__pill nav-dd__pill--accent">Beta</span></span><span class="nav-dd__desc" data-en="ACE-Step 1.5 copyright-safe music &amp; AI vocals">Sáng tác nhạc &amp; vocal AI sạch bản quyền</span></span>
+          </a>
+          <a href="/rumpelo" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo <span class="nav-dd__pill nav-dd__pill--dev" data-en="In Dev">Đang phát triển</span></span><span class="nav-dd__desc" data-en="German pronunciation AI coach · Azure AI Speech">App AI luyện phát âm tiếng Đức · Azure AI Speech</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#products-hub" data-en="View all products →">Xem tất cả sản phẩm →</a>
+            <a href="https://rumpelo.com" target="_blank" rel="noopener">rumpelo.com ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-en="Apps">Ứng dụng</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel" role="menu">
+          <div class="nav-dd__head"><span data-en="Mobile &amp; macOS Apps">Ứng dụng Di động &amp; Mac</span><span>4</span></div>
+          <a href="https://rumpelo.com" target="_blank" rel="noopener" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo ↗ <span class="nav-dd__pill nav-dd__pill--dev" data-en="In Dev">Đang phát triển</span></span><span class="nav-dd__desc" data-en="iOS &amp; Android · German Pronunciation AI">iOS &amp; Android · Luyện phát âm tiếng Đức AI</span></span>
+          </a>
+          <a href="/memcredit" class="nav-dd__item" aria-current="page" role="menuitem">
+            <span class="nav-dd__icon"><img src="/memcredit/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">MemCredit <span class="nav-dd__pill nav-dd__pill--live">iOS</span></span><span class="nav-dd__desc" data-en="Private credit card cycle &amp; bill tracker">Theo dõi sao kê &amp; hạn thanh toán thẻ tín dụng</span></span>
+          </a>
+          <a href="/wifimeter" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/wifimeter/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">WiFi Meter <span class="nav-dd__pill nav-dd__pill--live">macOS</span></span><span class="nav-dd__desc" data-en="Menu bar real-time internet speed monitor">Đo tốc độ mạng thời gian thực trên menu bar</span></span>
+          </a>
+          <a href="/hp-printer-driver-macos" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/hp-printer-driver-macos/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">HP 10x Driver <span class="nav-dd__pill">Free</span></span><span class="nav-dd__desc" data-en="Apple-Notarized HP Laser 103/107/108 installer">Bộ cài driver HP Laser 103/107/108 cho Mac</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#apps" data-en="Browse all apps →">Xem tất cả ứng dụng →</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/#architecture" data-en="Architecture">Kiến trúc AI</a>
+      <a href="/#pricing" data-en="Pricing">Bảng giá</a>
+      <a href="/about" data-en="About">Về công ty</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="langsw" role="group" aria-label="Language"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
+      <a href="/#apps" class="btn btn-primary btn-sm" data-en="Our apps">Xem ứng dụng</a>
+      <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
     </div>
-    <div class="langsw" id="langsw"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
   </div>
-</nav></header>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+  <div class="mobile-group" data-en="AI Platforms">Nền tảng AI</div>
+  <a href="/paxneo-social" class="mobile-sub"><span>Paxneo Social</span><span class="nav-dd__pill nav-dd__pill--live">Live</span></a>
+  <a href="/neo-ultra" class="mobile-sub"><span>NEO-ULTRA</span><span class="nav-dd__pill nav-dd__pill--live">v1.0</span></a>
+  <a href="/vibechord" class="mobile-sub"><span>VibeChord</span><span class="nav-dd__pill nav-dd__pill--accent">Beta</span></a>
+  <a href="/rumpelo" class="mobile-sub"><span>Rumpelo</span><span class="nav-dd__pill nav-dd__pill--dev" data-en="In Dev">Đang phát triển</span></a>
+  <div class="mobile-group" data-en="Mobile &amp; macOS Apps">Ứng dụng Di động &amp; Mac</div>
+  <a href="https://rumpelo.com" target="_blank" rel="noopener" class="mobile-sub"><span>rumpelo.com ↗</span><span class="nav-dd__pill nav-dd__pill--dev">iOS/Android</span></a>
+  <a href="/memcredit" class="mobile-sub" aria-current="page"><span>MemCredit</span><span class="nav-dd__pill nav-dd__pill--live">iOS</span></a>
+  <a href="/wifimeter" class="mobile-sub"><span>WiFi Meter</span><span class="nav-dd__pill nav-dd__pill--live">macOS</span></a>
+  <a href="/hp-printer-driver-macos" class="mobile-sub"><span>HP 10x Driver</span><span class="nav-dd__pill">Free</span></a>
+  <div class="mobile-group" data-en="Company">Công ty</div>
+  <a href="/#architecture" class="mobile-sub" data-en="Architecture">Kiến trúc AI</a>
+  <a href="/#pricing" class="mobile-sub" data-en="Pricing">Bảng giá</a>
+  <a href="/about" class="mobile-sub" data-en="About Paxneo LLC">Về Paxneo LLC</a>
+  <a href="/#apps" class="btn btn-primary" data-en="Our apps">Xem ứng dụng</a>
+</nav>
 
-<main>
-  <section class="hero"><div class="wrap hero-grid">
-    <div>
-      <span class="pill" data-en="iOS app · Coming soon to the App Store">Ứng dụng iOS · Sắp có trên App Store</span>
-      <h1 data-en="Which card should you &lt;span class='grad-text'&gt;swipe today?&lt;/span&gt;">Hôm nay nên quẹt <span class="grad-text">thẻ nào?</span></h1>
-      <p class="lead" data-en="MemCredit remembers every card's statement and due dates for you. It picks the card that gives the longest interest-free period today, and reminds you 7 days before each payment so you never pay late.">MemCredit nhớ giúp bạn ngày sao kê và hạn thanh toán của từng thẻ. App chọn thẻ cho bạn nhiều ngày miễn lãi nhất hôm nay, và nhắc trước hạn 7 ngày để không bao giờ trả trễ.</p>
-      <div class="cta">
-        <a href="#features" class="btn btn-primary" data-en="See how it works">Xem MemCredit làm gì</a>
-        <a href="mailto:support@paxneo.net?subject=MemCredit%20-%20b%C3%A1o%20khi%20ra%20m%E1%BA%AFt" class="btn btn-ghost" data-en="Notify me at launch">Báo tôi khi ra mắt</a>
+<main class="page-memcredit">
+  <!-- Hero -->
+  <section class="page-hero page-hero--left">
+    <div class="container split">
+      <div class="split-text">
+        <div class="app-ident">
+          <img src="/memcredit/img/icon.png" alt="" width="56" height="56">
+          <div><b>MemCredit</b><span data-en="iOS app · Now on the App Store">Ứng dụng iOS · Đã có trên App Store</span></div>
+        </div>
+        <h1 data-en="Which card should you swipe today?">Hôm nay nên quẹt thẻ nào?</h1>
+        <p class="body-l" data-en="MemCredit remembers every card's statement and due dates for you. It picks the card that gives the longest interest-free period today, and reminds you 7 days before each payment so you never pay late.">MemCredit nhớ giúp bạn ngày sao kê và hạn thanh toán của từng thẻ. App chọn thẻ cho bạn nhiều ngày miễn lãi nhất hôm nay, và nhắc trước hạn 7 ngày để không bao giờ trả trễ.</p>
+        <div class="btn-row">
+          <a href="https://apps.apple.com/app/id6827220784" class="btn btn-primary" target="_blank" rel="noopener" data-en="Download on the App Store">Tải trên App Store</a>
+          <a href="#features" class="btn btn-secondary"><span data-en="See how it works">Xem MemCredit làm gì</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <p class="body-s" data-en="Free · No account · Your data never leaves your iPhone">Miễn phí · Không cần tài khoản · Dữ liệu không rời khỏi iPhone</p>
       </div>
-      <p class="soon" data-en="Free · No account · Your data never leaves your iPhone">Miễn phí · Không cần tài khoản · Dữ liệu không rời khỏi iPhone</p>
-    </div>
-    <div aria-hidden="true">
-      <div class="phone"><div class="screen">
-        <div class="t">Hôm nay</div>
-        <div class="d">Chủ nhật, 25/10/2026</div>
-        <div class="best"><small>Nên quẹt hôm nay</small><b>SC Journey</b><span>55 ngày miễn lãi · trả trước 19/12</span></div>
-        <div class="label">CÁC THẺ KHÁC</div>
-        <div class="row"><span>2. VIB</span><em>51 ngày</em></div>
-        <div class="row"><span>3. Techcombank</span><em>42 ngày</em></div>
-        <div class="row"><span>4. Cake</span><em>41 ngày</em></div>
-        <div class="label">SẮP ĐẾN HẠN</div>
-        <div class="row"><span>TPBank</span><em>Còn 1 ngày</em></div>
-        <div class="row"><span>HSBC</span><em>Còn 7 ngày</em></div>
-      </div></div>
-    </div>
-  </div></section>
 
-  <section id="features"><div class="wrap">
-    <div class="sec-h">
-      <h2 data-en="Built for people with many credit cards">Dành cho người dùng nhiều thẻ tín dụng</h2>
-      <p data-en="Five, ten cards, each with its own dates. MemCredit keeps track so you don't have to.">5 thẻ, 10 thẻ, mỗi thẻ một ngày sao kê và một hạn thanh toán. MemCredit nhớ hết thay bạn.</p>
-    </div>
-    <div class="features">
-      <div class="feat"><div class="ic">💳</div>
-        <h3 data-en="The best card, every day">Thẻ tốt nhất cho hôm nay</h3>
-        <p data-en="Ranks your cards by how many interest-free days a purchase made today would get, and warns when a card is too close to its statement date.">Xếp hạng các thẻ theo số ngày miễn lãi nếu bạn mua hôm nay, và cảnh báo thẻ nào đang sát ngày sao kê.</p></div>
-      <div class="feat"><div class="ic">⏰</div>
-        <h3 data-en="Reminders 7 days ahead">Nhắc trước hạn 7 ngày</h3>
-        <p data-en="A reminder 7 days before each due date and another on the day itself. Mark a period as paid and the reminders stop.">Nhắc 7 ngày trước hạn và nhắc lại đúng ngày hạn chót. Đánh dấu "Đã thanh toán" là app thôi nhắc kỳ đó.</p></div>
-      <div class="feat"><div class="ic">📄</div>
-        <h3 data-en="Reads your statement PDF">Đọc ngày từ PDF sao kê</h3>
-        <p data-en="Open your e-statement from Mail and MemCredit reads the statement and due dates for you (and, for some banks, the amount to pay), including password-protected PDFs.">Mở sao kê điện tử từ Mail, MemCredit tự đọc ngày sao kê và hạn thanh toán (với một số ngân hàng, cả số tiền cần trả), kể cả file có mật khẩu.</p></div>
-      <div class="feat"><div class="ic">💰</div>
-        <h3 data-en="Know what you owe">Biết tổng số cần trả</h3>
-        <p data-en="Enter the amount to pay for each statement, or let the app read it. The Today tab adds it all up, and due dates turn from green to red as they get closer.">Nhập số tiền cần trả mỗi kỳ, hoặc để app đọc từ sao kê. Tab Hôm nay cộng tổng số bạn cần trả, và hạn thanh toán đổi màu từ xanh sang đỏ khi đến gần.</p></div>
-      <div class="feat"><div class="ic">📷</div>
-        <h3 data-en="Scan a card with the camera">Quét thẻ bằng camera</h3>
-        <p data-en="Take a photo of the card and the app fills in the bank, card name and last 4 digits. The photo is read on your iPhone and deleted straight away.">Chụp mặt thẻ, app tự điền ngân hàng, tên thẻ và 4 số cuối. Ảnh được đọc ngay trên iPhone rồi xoá luôn.</p></div>
-      <div class="feat"><div class="ic">🔒</div>
-        <h3 data-en="Private by design">Riêng tư tuyệt đối</h3>
-        <p data-en="No server, no account, no tracking. Statements are read on your iPhone and deleted right after; PDF passwords stay in the iOS Keychain.">Không máy chủ, không tài khoản, không theo dõi. Sao kê được đọc ngay trên iPhone rồi xoá; mật khẩu PDF nằm trong Keychain của iOS.</p></div>
-    </div>
-  </div></section>
-
-  <section class="example"><div class="wrap">
-    <div class="sec-h">
-      <h2 data-en="One day apart, a month of difference">Lệch một ngày, khác cả tháng</h2>
-      <p data-en="Example: a card with its statement on the 24th and payment due 25 days later.">Ví dụ: thẻ sao kê ngày 24, hạn thanh toán 25 ngày sau sao kê.</p>
-    </div>
-    <div class="compare">
-      <div class="case bad">
-        <strong data-en="Swipe on the 24th (statement day)">Quẹt ngày 24 (đúng ngày sao kê)</strong>
-        <div class="big" data-en="25 days">25 ngày</div>
-        <p data-en="The purchase lands in this month's statement and is due within weeks.">Giao dịch vào ngay sao kê tháng này, vài tuần sau đã phải trả.</p>
-      </div>
-      <div class="case good">
-        <strong data-en="Swipe on the 25th (day after)">Quẹt ngày 25 (sau sao kê 1 ngày)</strong>
-        <div class="big" data-en="55 days">55 ngày</div>
-        <p data-en="The purchase waits for next month's statement: almost two months interest-free.">Giao dịch chờ sang sao kê tháng sau: gần 2 tháng miễn lãi.</p>
+      <!-- Illustrative Today screen -->
+      <div class="visual visual--lime" aria-hidden="true">
+        <div class="ui-card ui" style="width:100%;max-width:340px">
+          <div class="ui-card__head"><span style="display:flex;align-items:center;gap:8px"><img src="/memcredit/img/icon.png" alt="" width="18" height="18" style="border-radius:5px"><b>MemCredit</b></span><span class="mono faint" style="font-size:11px">iPhone</span></div>
+          <div class="ui-card__body" style="display:grid;gap:16px">
+            <div>
+              <div class="ui-title" data-en="Today">Hôm nay</div>
+              <div class="mono faint" style="font-size:11px" data-en="Sunday, Oct 25, 2026">Chủ nhật, 25/10/2026</div>
+            </div>
+            <div class="note-box note-box--accent">
+              <div class="mono-label" data-en="Swipe today">Nên quẹt hôm nay</div>
+              <div>
+                <div class="h4">SC Journey</div>
+                <div class="body-s" data-en="55 interest-free days · pay by Dec 19">55 ngày miễn lãi · trả trước 19/12</div>
+              </div>
+            </div>
+            <div>
+              <div class="mono-label" style="margin-bottom:6px" data-en="Other cards">CÁC THẺ KHÁC</div>
+              <div>
+                <div class="mem-row"><div class="who"><span class="card-chip"></span><div>2. VIB</div></div><div class="days" data-en="51 days">51 ngày</div></div>
+                <div class="mem-row"><div class="who"><span class="card-chip alt"></span><div>3. Techcombank</div></div><div class="days" data-en="42 days">42 ngày</div></div>
+                <div class="mem-row"><div class="who"><span class="card-chip alt"></span><div>4. Cake</div></div><div class="days" data-en="41 days">41 ngày</div></div>
+              </div>
+            </div>
+            <div>
+              <div class="mono-label" style="margin-bottom:6px" data-en="Due soon">SẮP ĐẾN HẠN</div>
+              <div>
+                <div class="mem-row"><div class="who"><span class="card-chip alt"></span><div>TPBank</div></div><div class="days best" data-en="1 day left">Còn 1 ngày</div></div>
+                <div class="mem-row"><div class="who"><span class="card-chip alt"></span><div>HSBC</div></div><div class="days" data-en="7 days left">Còn 7 ngày</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="note" data-en="With 10 cards, nobody remembers this for every card. MemCredit does.">Với 10 thẻ thì không ai nhớ nổi cho từng thẻ. MemCredit nhớ giúp bạn.</p>
-  </div></section>
+  </section>
 
-  <section id="how"><div class="wrap">
-    <div class="sec-h"><h2 data-en="Three steps">Ba bước là xong</h2></div>
-    <div class="steps">
-      <div class="step"><div class="n">01</div>
-        <h3 data-en="Add your cards">Thêm thẻ</h3>
-        <p data-en="Import a statement PDF, or type the statement day and due rule yourself.">Nhập sao kê PDF, hoặc tự gõ ngày sao kê và quy tắc hạn thanh toán.</p></div>
-      <div class="step"><div class="n">02</div>
-        <h3 data-en="Check the Today tab">Mở tab Hôm nay</h3>
-        <p data-en="See which card to swipe before you pay, and what is due soon.">Xem nên quẹt thẻ nào trước khi thanh toán, và khoản nào sắp đến hạn.</p></div>
-      <div class="step"><div class="n">03</div>
-        <h3 data-en="Pay on time">Trả đúng hạn</h3>
-        <p data-en="Get reminded 7 days ahead and on the due day. No late fees, no bad credit.">Được nhắc trước 7 ngày và đúng ngày hạn. Không phí trễ hạn, không nợ xấu.</p></div>
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-en="Built for people with many credit cards">Dành cho người dùng nhiều thẻ tín dụng</h2>
+        <div class="side"><p data-en="Five, ten cards, each with its own dates. MemCredit keeps track so you don't have to.">5 thẻ, 10 thẻ, mỗi thẻ một ngày sao kê và một hạn thanh toán. MemCredit nhớ hết thay bạn.</p></div>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3.5" width="15" height="11" rx="2"/><path d="M1.5 7h15M4.5 11h3"/></svg></span></div>
+          <h3 data-en="The best card, every day">Thẻ tốt nhất cho hôm nay</h3>
+          <p data-en="Ranks your cards by how many interest-free days a purchase made today would get, and warns when a card is too close to its statement date.">Xếp hạng các thẻ theo số ngày miễn lãi nếu bạn mua hôm nay, và cảnh báo thẻ nào đang sát ngày sao kê.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5V8a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H3z"/><path d="M7.5 16h3"/></svg></span></div>
+          <h3 data-en="Reminders 7 days ahead">Nhắc trước hạn 7 ngày</h3>
+          <p data-en="A reminder 7 days before each due date and another on the day itself. Mark a period as paid and the reminders stop.">Nhắc 7 ngày trước hạn và nhắc lại đúng ngày hạn chót. Đánh dấu "Đã thanh toán" là app thôi nhắc kỳ đó.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5h6.5L14 5v11.5H4z"/><path d="M10.5 1.5V5H14M6.5 9h5M6.5 12h5"/></svg></span></div>
+          <h3 data-en="Reads your statement PDF">Đọc ngày từ PDF sao kê</h3>
+          <p data-en="Open your e-statement from Mail and MemCredit reads the statement and due dates for you (and, for some banks, the amount to pay), including password-protected PDFs.">Mở sao kê điện tử từ Mail, MemCredit tự đọc ngày sao kê và hạn thanh toán (với một số ngân hàng, cả số tiền cần trả), kể cả file có mật khẩu.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="4.5" rx="5.5" ry="2.5"/><path d="M3.5 4.5v4.5c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V4.5M3.5 9v4.5c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V9"/></svg></span></div>
+          <h3 data-en="Know what you owe">Biết tổng số cần trả</h3>
+          <p data-en="Enter the amount to pay for each statement, or let the app read it. The Today tab adds it all up, and due dates turn from green to red as they get closer.">Nhập số tiền cần trả mỗi kỳ, hoặc để app đọc từ sao kê. Tab Hôm nay cộng tổng số bạn cần trả, và hạn thanh toán đổi màu từ xanh sang đỏ khi đến gần.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6A1.5 1.5 0 0 1 3 4.5h2l1.5-2h5l1.5 2h2A1.5 1.5 0 0 1 16.5 6v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 14z"/><circle cx="9" cy="9.75" r="2.75"/></svg></span></div>
+          <h3 data-en="Scan a card with the camera">Quét thẻ bằng camera</h3>
+          <p data-en="Take a photo of the card and the app fills in the bank, card name and last 4 digits. The photo is read on your iPhone and deleted straight away.">Chụp mặt thẻ, app tự điền ngân hàng, tên thẻ và 4 số cuối. Ảnh được đọc ngay trên iPhone rồi xoá luôn.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="11" height="8" rx="1.5"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8M9 11.25v1.5"/></svg></span></div>
+          <h3 data-en="Private by design">Riêng tư tuyệt đối</h3>
+          <p data-en="No server, no account, no tracking. Statements are read on your iPhone and deleted right after; PDF passwords stay in the iOS Keychain.">Không máy chủ, không tài khoản, không theo dõi. Sao kê được đọc ngay trên iPhone rồi xoá; mật khẩu PDF nằm trong Keychain của iOS.</p>
+        </div>
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="example"><div class="wrap">
-    <div class="sec-h">
-      <h2 data-en="Reads statements from">Đọc được sao kê của</h2>
-      <p data-en="Other banks work too: enter the dates by hand, or the app tries a generic reader.">Ngân hàng khác vẫn dùng được: nhập ngày bằng tay, hoặc app thử đọc theo cách chung.</p>
+  <!-- One day apart -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <h2 data-en="One day apart, a month of difference">Lệch một ngày, khác cả tháng</h2>
+        <p data-en="Example: a card with its statement on the 24th and payment due 25 days later.">Ví dụ: thẻ sao kê ngày 24, hạn thanh toán 25 ngày sau sao kê.</p>
+      </div>
+      <div class="cards cards--2">
+        <div class="card">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="13" rx="2"/><path d="M2 7h14M6 1.5v3M12 1.5v3M9 9.5v2.5M9 14v.01"/></svg></span></div>
+          <h3 data-en="Swipe on the 24th (statement day)">Quẹt ngày 24 (đúng ngày sao kê)</h3>
+          <div class="h2 tnum" data-en="25 days">25 ngày</div>
+          <p data-en="The purchase lands in this month's statement and is due within weeks.">Giao dịch vào ngay sao kê tháng này, vài tuần sau đã phải trả.</p>
+        </div>
+        <div class="card card--feature">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="13" rx="2"/><path d="M2 7h14M6 1.5v3M12 1.5v3M6.5 11.25l1.75 1.75 3.25-3.5"/></svg></span></div>
+          <h3 data-en="Swipe on the 25th (day after)">Quẹt ngày 25 (sau sao kê 1 ngày)</h3>
+          <div class="h2 tnum" data-en="55 days">55 ngày</div>
+          <p data-en="The purchase waits for next month's statement: almost two months interest-free.">Giao dịch chờ sang sao kê tháng sau: gần 2 tháng miễn lãi.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="note-ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"/><path d="M9 8v4.5M9 5.5v.01"/></svg></span>
+        <p data-en="With 10 cards, nobody remembers this for every card. MemCredit does.">Với 10 thẻ thì không ai nhớ nổi cho từng thẻ. MemCredit nhớ giúp bạn.</p>
+      </div>
     </div>
-    <div class="banks">
-      <span class="bank">Techcombank</span><span class="bank">VIB</span><span class="bank">TPBank</span>
-      <span class="bank">HSBC</span><span class="bank">Standard Chartered</span><span class="bank">Cake</span>
+  </section>
+
+  <!-- Three steps -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="sec-head sec-head--stack"><h2 data-en="Three steps">Ba bước là xong</h2></div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3.5" width="15" height="11" rx="2"/><path d="M1.5 7h15M12.5 9.5v3M11 11h3"/></svg></span><span class="mono-label" data-en="Step 01">Bước 01</span></div>
+          <h3 data-en="Add your cards">Thêm thẻ</h3>
+          <p data-en="Import a statement PDF, or type the statement day and due rule yourself.">Nhập sao kê PDF, hoặc tự gõ ngày sao kê và quy tắc hạn thanh toán.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="13" rx="2"/><path d="M2 7h14M6 1.5v3M12 1.5v3"/><circle cx="9" cy="11.5" r="1.5"/></svg></span><span class="mono-label" data-en="Step 02">Bước 02</span></div>
+          <h3 data-en="Check the Today tab">Mở tab Hôm nay</h3>
+          <p data-en="See which card to swipe before you pay, and what is due soon.">Xem nên quẹt thẻ nào trước khi thanh toán, và khoản nào sắp đến hạn.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"/><path d="M6 9.25l2 2 4-4.25"/></svg></span><span class="mono-label" data-en="Step 03">Bước 03</span></div>
+          <h3 data-en="Pay on time">Trả đúng hạn</h3>
+          <p data-en="Get reminded 7 days ahead and on the due day. No late fees, no bad credit.">Được nhắc trước 7 ngày và đúng ngày hạn. Không phí trễ hạn, không nợ xấu.</p>
+        </div>
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section><div class="wrap">
-    <div class="sec-h"><h2 data-en="Your data stays yours">Dữ liệu là của bạn</h2></div>
-    <div class="privacy">
-      <div class="pv"><div class="ic">📱</div><b data-en="On-device only">Chỉ trên máy</b><span data-en="Nothing is uploaded">Không gửi đi đâu</span></div>
-      <div class="pv"><div class="ic">🚫</div><b data-en="No account">Không tài khoản</b><span data-en="Open and use">Mở là dùng</span></div>
-      <div class="pv"><div class="ic">🔑</div><b data-en="Keychain">Keychain</b><span data-en="For PDF passwords">Cho mật khẩu PDF</span></div>
-      <div class="pv"><div class="ic">🧾</div><b data-en="No card numbers">Không số thẻ</b><span data-en="Last 4 digits at most">Nhiều nhất 4 số cuối</span></div>
+  <!-- Supported banks -->
+  <section class="strip section--subtle">
+    <div class="container">
+      <h2 class="h4" data-en="Reads statements from">Đọc được sao kê của</h2>
+      <p class="faint" data-en="Other banks work too: enter the dates by hand, or the app tries a generic reader.">Ngân hàng khác vẫn dùng được: nhập ngày bằng tay, hoặc app thử đọc theo cách chung.</p>
+      <div class="strip-row">
+        <span>Techcombank</span><span>VIB</span><span>TPBank</span>
+        <span>HSBC</span><span>Standard Chartered</span><span>Cake</span>
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section id="faq"><div class="wrap faq">
-    <div class="sec-h"><h2 data-en="Questions">Câu hỏi thường gặp</h2></div>
-    <details><summary data-en="Does MemCredit connect to my bank?">MemCredit có kết nối với ngân hàng không?</summary>
-      <p data-en="No. It never logs in to your bank and cannot see your account. It only knows what you enter or import from a statement: the statement date, the due date and the amount to pay.">Không. App không đăng nhập ngân hàng và không xem được tài khoản của bạn. App chỉ biết những gì bạn nhập hoặc đọc từ sao kê: ngày sao kê, hạn thanh toán và số tiền cần trả.</p></details>
-    <details><summary data-en="Is my statement uploaded anywhere?">Sao kê có bị gửi lên mạng không?</summary>
-      <p data-en="No. The PDF is read on your iPhone with Apple's PDFKit. The app keeps only the dates, the last 4 digits and the amount to pay, and deletes its copy of the file right away.">Không. File PDF được đọc ngay trên iPhone bằng PDFKit của Apple. App chỉ giữ lại các ngày, 4 số cuối thẻ và số tiền cần trả, rồi xoá bản sao của file ngay.</p></details>
-    <details><summary data-en="What if my bank posts a purchase late?">Ngân hàng ghi nhận giao dịch trễ thì sao?</summary>
-      <p data-en="MemCredit assumes the shorter case, so the real period is never shorter than shown. Cards within a few days of their statement date are flagged.">MemCredit luôn tính theo trường hợp ít ngày hơn, nên thực tế không bao giờ ngắn hơn số app hiển thị. Thẻ nào sát ngày sao kê sẽ được đánh dấu.</p></details>
-    <details><summary data-en="How much does it cost?">App có mất phí không?</summary>
-      <p data-en="MemCredit is free.">MemCredit miễn phí.</p></details>
-  </div></section>
+  <!-- Privacy -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head sec-head--stack"><h2 class="statement" data-en="Your data stays yours">Dữ liệu là của bạn</h2></div>
+      <div class="cards cards--4">
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="1.5" width="9" height="15" rx="2"/><path d="M8 13.5h2"/></svg></span></div>
+          <h3 data-en="On-device only">Chỉ trên máy</h3>
+          <p data-en="Nothing is uploaded">Không gửi đi đâu</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="3"/><path d="M3.5 15.5a5.5 5.5 0 0 1 11 0M2.5 2.5l13 13"/></svg></span></div>
+          <h3 data-en="No account">Không tài khoản</h3>
+          <p data-en="Open and use">Mở là dùng</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="9" r="3.5"/><path d="M9 9h7.5M14 9v2.5M16.5 9v2"/></svg></span></div>
+          <h3 data-en="Keychain">Keychain</h3>
+          <p data-en="For PDF passwords">Cho mật khẩu PDF</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5h10v15l-2-1.25-2 1.25-2-1.25-2 1.25-2-1.25z"/><path d="M6.5 5.5h5M6.5 8.5h5M6.5 11.5h3"/></svg></span></div>
+          <h3 data-en="No card numbers">Không số thẻ</h3>
+          <p data-en="Last 4 digits at most">Nhiều nhất 4 số cuối</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq">
+      <div class="faq-head"><h2 data-en="Questions">Câu hỏi thường gặp</h2></div>
+      <div class="faq-list">
+        <details><summary data-en="Does MemCredit connect to my bank?">MemCredit có kết nối với ngân hàng không?</summary>
+          <p data-en="No. It never logs in to your bank and cannot see your account. It only knows what you enter or import from a statement: the statement date, the due date and the amount to pay.">Không. App không đăng nhập ngân hàng và không xem được tài khoản của bạn. App chỉ biết những gì bạn nhập hoặc đọc từ sao kê: ngày sao kê, hạn thanh toán và số tiền cần trả.</p></details>
+        <details><summary data-en="Is my statement uploaded anywhere?">Sao kê có bị gửi lên mạng không?</summary>
+          <p data-en="No. The PDF is read on your iPhone with Apple's PDFKit. The app keeps only the dates, the last 4 digits and the amount to pay, and deletes its copy of the file right away.">Không. File PDF được đọc ngay trên iPhone bằng PDFKit của Apple. App chỉ giữ lại các ngày, 4 số cuối thẻ và số tiền cần trả, rồi xoá bản sao của file ngay.</p></details>
+        <details><summary data-en="What if my bank posts a purchase late?">Ngân hàng ghi nhận giao dịch trễ thì sao?</summary>
+          <p data-en="MemCredit assumes the shorter case, so the real period is never shorter than shown. Cards within a few days of their statement date are flagged.">MemCredit luôn tính theo trường hợp ít ngày hơn, nên thực tế không bao giờ ngắn hơn số app hiển thị. Thẻ nào sát ngày sao kê sẽ được đánh dấu.</p></details>
+        <details><summary data-en="How much does it cost?">App có mất phí không?</summary>
+          <p data-en="MemCredit is free.">MemCredit miễn phí.</p></details>
+      </div>
+    </div>
+  </section>
 
-  <section class="final"><div class="wrap"><div class="box">
-    <h2 data-en="Never miss a due date again">Không bao giờ quên hạn thanh toán nữa</h2>
-    <p data-en="MemCredit is coming to the App Store for iPhone.">MemCredit sắp có mặt trên App Store cho iPhone.</p>
-    <a href="mailto:support@paxneo.net?subject=MemCredit%20-%20b%C3%A1o%20khi%20ra%20m%E1%BA%AFt" class="btn btn-primary" data-en="Notify me at launch">Báo tôi khi ra mắt</a>
-  </div></div></section>
+  <!-- CTA -->
+  <section class="section">
+    <div class="container cta-band">
+      <div>
+        <h2 data-en="Never miss a due date again">Không bao giờ quên hạn thanh toán nữa</h2>
+        <p class="body-xl" data-en="MemCredit is now on the App Store for iPhone. Free, no account needed.">MemCredit đã có trên App Store cho iPhone. Miễn phí, không cần tài khoản.</p>
+        <div class="btn-row">
+          <a href="https://apps.apple.com/app/id6827220784" class="btn btn-primary" target="_blank" rel="noopener" data-en="Download on the App Store">Tải trên App Store</a>
+        </div>
+      </div>
+      <ol class="flow" aria-hidden="true">
+        <li class="is-done"><i>01</i><span data-en="Add your cards">Thêm thẻ</span></li>
+        <li class="is-done"><i>02</i><span data-en="Check the Today tab">Mở tab Hôm nay</span></li>
+        <li class="is-on"><i>03</i><span data-en="Pay on time">Trả đúng hạn</span></li>
+      </ol>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <span>© 2026 MemCredit</span>
-  <span><a href="/memcredit/privacy" data-en="Privacy Policy">Chính sách bảo mật</a> · <a href="/memcredit/support" data-en="Support">Hỗ trợ</a> · <a href="/wifimeter">WiFi Meter</a> · <a href="mailto:support@paxneo.net">support@paxneo.net</a></span>
-</div></footer>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo</span></a>
+        <p data-en="Paxneo LLC builds focused apps for iPhone and Mac.">Paxneo LLC làm các ứng dụng gọn nhẹ cho iPhone và Mac.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Products">Sản phẩm</h4>
+        <ul><li><a href="/memcredit">MemCredit</a></li><li><a href="/wifimeter">WiFi Meter</a></li><li><a href="/hp-printer-driver-macos">HP 10x Driver</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Support">Hỗ trợ</h4>
+        <ul><li><a href="/memcredit/support" data-en="MemCredit help">Hỗ trợ MemCredit</a></li><li><a href="/wifimeter/support" data-en="WiFi Meter help">Hỗ trợ WiFi Meter</a></li><li><a href="/hp-printer-driver-macos/support" data-en="HP 10x Driver help">Hỗ trợ HP 10x Driver</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="AI Platforms">Nền tảng AI</h4>
+        <ul><li><a href="/paxneo-social">Paxneo Social</a></li><li><a href="/neo-ultra">NEO-ULTRA</a></li><li><a href="/vibechord">VibeChord</a></li><li><a href="/rumpelo">Rumpelo</a></li><li><a href="/about" data-en="About Paxneo LLC">Về Paxneo LLC</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="contact" data-en="Contact">Liên hệ</h4>
+        <ul><li><a href="mailto:support@paxneo.net">support@paxneo.net</a></li><li><a href="https://mail.google.com/mail/?view=cm&amp;to=support@paxneo.net" target="_blank" rel="noopener" data-en="Write via Gmail">Gửi qua Gmail</a></li><li><button type="button" class="copy-email" data-copy="support@paxneo.net" data-en="Copy email">Sao chép email</button></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MemCredit</span>
+      <nav><a href="/memcredit/privacy" data-en="Privacy Policy">Chính sách bảo mật</a><a href="/memcredit/support" data-en="Support">Hỗ trợ</a></nav>
+    </div>
+  </div>
+</footer>
 
-<script>
-  // Vietnamese is the markup default; English lives in data-en.
-  var nodes=document.querySelectorAll('[data-en]');
-  nodes.forEach(function(el){ el.setAttribute('data-vi', el.innerHTML); });
-  function setLang(l){
-    document.documentElement.lang=l;
-    nodes.forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
-    document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===l); });
-    try{ localStorage.setItem('paxneo_lang', l); }catch(e){}
-  }
-  var saved=null; try{ saved=localStorage.getItem('paxneo_lang'); }catch(e){}
-  var def=saved||((navigator.language||'vi').toLowerCase().indexOf('en')===0?'en':'vi');
-  document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang')); }); });
-  setLang(def);
-</script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

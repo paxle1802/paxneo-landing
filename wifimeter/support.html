@@ -6,77 +6,142 @@
 <title>WiFi Meter – Support</title>
 <meta name="description" content="Help for WiFi Meter, a free Mac menu bar app that measures your Wi-Fi signal, scans nearby networks and tests your speed.">
 <meta name="robots" content="index,follow">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<style>
-  :root{--bg:#0a0a12;--card:#16162a;--line:rgba(255,255,255,.08);--txt:#ECECF5;--muted:#9a9ab5;--violet-2:#a78bff;--cyan:#22d3ee}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased}
-  a{color:var(--violet-2);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
-  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,18,.82);backdrop-filter:blur(12px);z-index:10}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 22px}
-  .logo{font-weight:800;font-size:20px;letter-spacing:-.5px;color:var(--txt)}
-  .logo .b{color:#1ba0e2}
-  .nav-r{display:flex;align-items:center;gap:14px}
-  .back{color:var(--muted);font-size:14px}
-  .langsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
-  .langsw button{background:none;border:0;color:var(--muted);font-weight:700;font-size:12.5px;padding:6px 12px;cursor:pointer;transition:.15s}
-  .langsw button.active{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#0a0a12}
-  main{padding:54px 0 70px}
-  h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:10px}
-  .updated{color:var(--muted);font-size:14px;margin-bottom:30px}
-  h2{font-size:20px;font-weight:700;margin:34px 0 12px;letter-spacing:-.3px}
-  p,li{color:#cfcfe0;font-size:15.5px;margin-bottom:12px}
-  ul{padding-left:22px;margin-bottom:12px}
-  li{margin-bottom:7px}
-  strong{color:var(--txt)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0}
-  .card p:last-child{margin-bottom:0}
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13.5px}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  /* Shared site navigation */
-  .nav-links{display:flex;gap:22px}
-  .nav-links a{color:var(--muted);font-size:15px;font-weight:500;text-decoration:none}
-  .nav-links a:hover{color:var(--txt);text-decoration:none}
-  .nav-links a.active{color:var(--txt);font-weight:700}
-  @media (max-width:880px){
-    nav{height:auto;flex-wrap:wrap;row-gap:8px;padding-top:12px;padding-bottom:10px}
-    .nav-r{display:contents}
-    .langsw{margin-left:auto}
-    .nav-links{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
-    .nav-links a{font-size:14px}
-  }
-</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
-<header><nav>
-  <a href="/" class="logo">PAXNEO<span class="b">TECH</span></a>
-  <div class="nav-r">
-    <div class="nav-links">
-      <a href="/#apps" data-vi="Ứng dụng">Apps</a>
-      <a href="/memcredit">MemCredit</a>
-      <a href="/wifimeter" class="active">WiFi Meter</a>
-      <a href="mailto:support@paxneo.net" data-vi="Liên hệ">Contact</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label="Paxneo LLC"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-vi="Nền tảng AI">AI Platforms</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel nav-dd__panel--wide" role="menu">
+          <div class="nav-dd__head"><span data-vi="Hệ sinh thái AI">AI Software Suite</span><span>4</span></div>
+          <a href="/paxneo-social" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--mint"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v6A1.5 1.5 0 0 1 13.5 12H7l-3.5 3v-3H4.5A1.5 1.5 0 0 1 3 10.5v-6z"/></svg></span>
+            <span><span class="nav-dd__title">Paxneo Social <span class="nav-dd__pill nav-dd__pill--live">Live</span></span><span class="nav-dd__desc" data-vi="Vận hành đa Fanpage &amp; AI chốt đơn 24/7">Multi-tenant brand pages &amp; 24/7 AI sales</span></span>
+          </a>
+          <a href="/neo-ultra" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--brand"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M7.5 6.8l4 2.2-4 2.2V6.8z"/></svg></span>
+            <span><span class="nav-dd__title">NEO-ULTRA <span class="nav-dd__pill nav-dd__pill--live">v1.0</span></span><span class="nav-dd__desc" data-vi="Phân tích video viral, dựng khớp beat &amp; Meta CAPI">Viral video intelligence, FFT beat-sync &amp; Meta CAPI</span></span>
+          </a>
+          <a href="/vibechord" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon nav-dd__icon--lime"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13V4l8-1.5V11"/><circle cx="5" cy="13" r="2"/><circle cx="13" cy="11" r="2"/></svg></span>
+            <span><span class="nav-dd__title">VibeChord <span class="nav-dd__pill nav-dd__pill--accent">Beta</span></span><span class="nav-dd__desc" data-vi="Sáng tác nhạc &amp; vocal AI sạch bản quyền">ACE-Step 1.5 copyright-safe music &amp; AI vocals</span></span>
+          </a>
+          <a href="/rumpelo" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></span><span class="nav-dd__desc" data-vi="App AI luyện phát âm tiếng Đức · Azure AI Speech">German pronunciation AI coach · Azure AI Speech</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#products-hub" data-vi="Xem tất cả sản phẩm →">View all products →</a>
+            <a href="https://rumpelo.com" target="_blank" rel="noopener">rumpelo.com ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-vi="Ứng dụng">Apps</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd__panel" role="menu">
+          <div class="nav-dd__head"><span data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</span><span>4</span></div>
+          <a href="https://rumpelo.com" target="_blank" rel="noopener" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">Rumpelo ↗ <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></span><span class="nav-dd__desc" data-vi="iOS &amp; Android · Luyện phát âm tiếng Đức AI">iOS &amp; Android · German Pronunciation AI</span></span>
+          </a>
+          <a href="/memcredit" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/memcredit/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">MemCredit <span class="nav-dd__pill nav-dd__pill--live">iOS</span></span><span class="nav-dd__desc" data-vi="Theo dõi sao kê &amp; hạn thanh toán thẻ tín dụng">Private credit card cycle &amp; bill tracker</span></span>
+          </a>
+          <a href="/wifimeter" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/wifimeter/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">WiFi Meter <span class="nav-dd__pill nav-dd__pill--live">macOS</span></span><span class="nav-dd__desc" data-vi="Đo tốc độ mạng thời gian thực trên menu bar">Menu bar real-time internet speed monitor</span></span>
+          </a>
+          <a href="/hp-printer-driver-macos" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/hp-printer-driver-macos/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">HP 10x Driver <span class="nav-dd__pill">Free</span></span><span class="nav-dd__desc" data-vi="Bộ cài driver HP Laser 103/107/108 cho Mac">Apple-Notarized HP Laser 103/107/108 installer</span></span>
+          </a>
+          <div class="nav-dd__foot">
+            <a href="/#apps" data-vi="Xem tất cả ứng dụng →">Browse all apps →</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/#architecture" data-vi="Kiến trúc AI">Architecture</a>
+      <a href="/#pricing" data-vi="Bảng giá">Pricing</a>
+      <a href="/about" data-vi="Về công ty">About</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="langsw" role="group" aria-label="Language"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
+      <a href="/#apps" class="btn btn-primary btn-sm" data-vi="Xem ứng dụng">Our apps</a>
+      <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
     </div>
-    <div class="langsw" id="langsw"><button data-lang="en">EN</button><button data-lang="vi">VI</button></div>
   </div>
-</nav></header>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+  <div class="mobile-group" data-vi="Nền tảng AI">AI Platforms</div>
+  <a href="/paxneo-social" class="mobile-sub"><span>Paxneo Social</span><span class="nav-dd__pill nav-dd__pill--live">Live</span></a>
+  <a href="/neo-ultra" class="mobile-sub"><span>NEO-ULTRA</span><span class="nav-dd__pill nav-dd__pill--live">v1.0</span></a>
+  <a href="/vibechord" class="mobile-sub"><span>VibeChord</span><span class="nav-dd__pill nav-dd__pill--accent">Beta</span></a>
+  <a href="/rumpelo" class="mobile-sub"><span>Rumpelo</span><span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></a>
+  <div class="mobile-group" data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</div>
+  <a href="https://rumpelo.com" target="_blank" rel="noopener" class="mobile-sub"><span>rumpelo.com ↗</span><span class="nav-dd__pill nav-dd__pill--dev">iOS/Android</span></a>
+  <a href="/memcredit" class="mobile-sub"><span>MemCredit</span><span class="nav-dd__pill nav-dd__pill--live">iOS</span></a>
+  <a href="/wifimeter" class="mobile-sub"><span>WiFi Meter</span><span class="nav-dd__pill nav-dd__pill--live">macOS</span></a>
+  <a href="/hp-printer-driver-macos" class="mobile-sub"><span>HP 10x Driver</span><span class="nav-dd__pill">Free</span></a>
+  <div class="mobile-group" data-vi="Công ty">Company</div>
+  <a href="/#architecture" class="mobile-sub" data-vi="Kiến trúc AI">Architecture</a>
+  <a href="/#pricing" class="mobile-sub" data-vi="Bảng giá">Pricing</a>
+  <a href="/about" class="mobile-sub" data-vi="Về Paxneo LLC">About Paxneo LLC</a>
+  <a href="/#apps" class="btn btn-primary" data-vi="Xem ứng dụng">Our apps</a>
+</nav>
 
-<main><div class="wrap">
-  <h1 data-vi="WiFi Meter – Hỗ trợ">WiFi Meter – Support</h1>
-  <p class="updated" data-vi="Đo sóng WiFi ngay trên thanh menu của máy Mac.">Measure your Wi-Fi signal right from your Mac's menu bar.</p>
-
-  <div class="card">
+<main>
+  <div class="container">
+    <div class="doc-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Paxneo</a><span>/</span><a href="/wifimeter">WiFi Meter</a><span>/</span><span data-vi="Hỗ trợ">Support</span></nav>
+      <div class="doc-meta"><span class="tag"><span data-vi="Hỗ trợ">Support</span></span></div>
+      <h1 data-vi="WiFi Meter – Hỗ trợ">WiFi Meter – Support</h1>
+      <p class="lead" data-vi="Đo sóng WiFi ngay trên thanh menu của máy Mac.">Measure your Wi-Fi signal right from your Mac's menu bar.</p>
+      <div class="doc-bar">
+        <div class="who"><img src="/wifimeter/img/icon.png" alt="" width="28" height="28" style="border-radius:7px;box-shadow:0 0 0 1px rgba(11,12,14,.06)"><div><b>WiFi Meter</b><span data-vi="Phát triển bởi Paxneo LLC">Made by Paxneo LLC</span></div></div>
+        <a href="mailto:support@paxneo.net" class="link-arrow">support@paxneo.net <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <div class="doc-grid">
+      <aside class="toc">
+        <span class="mono-label" data-vi="Trong trang này">On this page</span>
+        <ol>
+        <li><a href="#sec-1" data-vi="Bắt đầu">Getting started</a></li>
+        <li><a href="#sec-2" data-vi="Đọc số dBm thế nào?">How do I read dBm?</a></li>
+        <li><a href="#sec-3" data-vi="Tìm chỗ sóng yếu trong nhà">Finding weak spots at home</a></li>
+        <li><a href="#sec-4" data-vi="Chọn kênh ít bị chen">Picking a less crowded channel</a></li>
+        <li><a href="#sec-5" data-vi="Vì sao không thấy tên mạng?">Why are network names missing?</a></li>
+        <li><a href="#sec-6" data-vi="Báo khi sóng yếu">Weak-signal alerts</a></li>
+        <li><a href="#sec-7" data-vi="Đo tốc độ">Speed test</a></li>
+        <li><a href="#sec-8" data-vi="Tự chạy khi mở máy và ngôn ngữ">Open at login and language</a></li>
+        <li><a href="#sec-9" data-vi="Gỡ app">Removing the app</a></li>
+        <li><a href="#sec-10" data-vi="Quyền riêng tư">Privacy</a></li>
+        </ol>
+        <div class="toc-card">
+          <b data-vi="Cần hỗ trợ?">Need help?</b>
+          <p data-vi="Chúng tôi đọc mọi email và trả lời trong vài ngày.">We read every email and reply within a few days.</p>
+          <a href="mailto:support@paxneo.net">support@paxneo.net</a>
+        </div>
+      </aside>
+      <article class="prose">
+<div class="note-box">
     <p data-vi="Cần giúp đỡ hay muốn góp ý? Gửi email tới &lt;a href=&quot;mailto:support@paxneo.net&quot;&gt;support@paxneo.net&lt;/a&gt;. Chúng tôi thường trả lời trong vài ngày.">Need help or have feedback? Email <a href="mailto:support@paxneo.net">support@paxneo.net</a>. We usually reply within a few days.</p>
   </div>
 
-  <h2 data-vi="Bắt đầu">Getting started</h2>
+  <h2 id="sec-1" data-vi="Bắt đầu">Getting started</h2>
   <p data-vi="Sau khi mở app, độ mạnh sóng (dBm) hiện trên thanh menu. Bấm vào để xem nhiễu, tỉ lệ tín hiệu/nhiễu, tốc độ liên kết, kênh và biểu đồ 60 giây. Bấm &quot;Mở cửa sổ chi tiết&quot; để xem biểu đồ 5 phút, mạng xung quanh, đo tốc độ và cài đặt.">Once the app is open, your signal strength (dBm) appears in the menu bar. Click it to see noise, signal-to-noise ratio, link rate, channel and a 60-second chart. Click "Open details window" for a 5-minute chart, nearby networks, the speed test and settings.</p>
 
-  <h2 data-vi="Đọc số dBm thế nào?">How do I read dBm?</h2>
+  <h2 id="sec-2" data-vi="Đọc số dBm thế nào?">How do I read dBm?</h2>
   <ul>
     <li data-vi="&lt;strong&gt;-50 dBm trở lên:&lt;/strong&gt; rất mạnh, đủ cho mọi việc.">-50 dBm or stronger: excellent, good for everything.</li>
     <li data-vi="&lt;strong&gt;-51 đến -60 dBm:&lt;/strong&gt; tốt, ổn định cho phim HD và gọi video.">-51 to -60 dBm: good, stable for HD video and video calls.</li>
@@ -85,49 +150,65 @@
     <li data-vi="&lt;strong&gt;Dưới -75 dBm:&lt;/strong&gt; rất yếu, nên lại gần router hoặc đổi mạng.">Below -75 dBm: very weak; move closer to the router or switch networks.</li>
   </ul>
 
-  <h2 data-vi="Tìm chỗ sóng yếu trong nhà">Finding weak spots at home</h2>
+  <h2 id="sec-3" data-vi="Tìm chỗ sóng yếu trong nhà">Finding weak spots at home</h2>
   <p data-vi="Mở tab Tín hiệu rồi cầm MacBook đi quanh nhà. Biểu đồ 5 phút cho thấy sóng tụt ở đâu.">Open the Signal tab and walk around with your MacBook. The 5-minute chart shows where the signal drops.</p>
 
-  <h2 data-vi="Chọn kênh ít bị chen">Picking a less crowded channel</h2>
+  <h2 id="sec-4" data-vi="Chọn kênh ít bị chen">Picking a less crowded channel</h2>
   <p data-vi="Tab Mạng xung quanh liệt kê các mạng gần bạn và đếm số mạng trên mỗi kênh. Kênh của bạn được tô màu. Nếu kênh đó đông, hãy đổi kênh trong phần cài đặt của router.">The Nearby networks tab lists networks around you and counts how many share each channel. Yours is highlighted. If it is crowded, change the channel in your router's settings.</p>
 
-  <h2 data-vi="Vì sao không thấy tên mạng?">Why are network names missing?</h2>
+  <h2 id="sec-5" data-vi="Vì sao không thấy tên mạng?">Why are network names missing?</h2>
   <p data-vi="Trên các bản macOS mới, Apple chỉ cho app xem tên mạng khi app được phép dùng vị trí. Vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Dịch vụ định vị và bật WiFi Meter. App không đọc vị trí của bạn.">On newer versions of macOS, Apple only shows network names to apps allowed to use Location Services. Go to System Settings → Privacy &amp; Security → Location Services and turn on WiFi Meter. The app never reads your location.</p>
 
-  <h2 data-vi="Báo khi sóng yếu">Weak-signal alerts</h2>
+  <h2 id="sec-6" data-vi="Báo khi sóng yếu">Weak-signal alerts</h2>
   <p data-vi="Trong Cài đặt của app, bật thông báo và chọn ngưỡng (mặc định -75 dBm). App báo khi sóng thấp hơn ngưỡng liên tục 10 giây. Nếu không thấy thông báo, kiểm tra Cài đặt hệ thống → Thông báo → WiFi Meter.">In the app's Settings, turn on alerts and pick a threshold (default -75 dBm). You are alerted when the signal stays below it for 10 seconds. If no alert appears, check System Settings → Notifications → WiFi Meter.</p>
 
-  <h2 data-vi="Đo tốc độ">Speed test</h2>
+  <h2 id="sec-7" data-vi="Đo tốc độ">Speed test</h2>
   <p data-vi="Tab Tốc độ đo tốc độ tải xuống, tải lên và độ trễ bằng công cụ có sẵn của macOS tới máy chủ của Apple, mất khoảng 20–30 giây. Kết quả là tốc độ Internet thực tế, gồm cả WiFi lẫn đường truyền nhà mạng.">The Speed tab measures download, upload and latency with macOS's built-in tool against Apple's servers, in about 20–30 seconds. The result is your real Internet speed, including both Wi-Fi and your provider's line.</p>
 
-  <h2 data-vi="Tự chạy khi mở máy và ngôn ngữ">Open at login and language</h2>
+  <h2 id="sec-8" data-vi="Tự chạy khi mở máy và ngôn ngữ">Open at login and language</h2>
   <p data-vi="Trong Cài đặt của app, bật &quot;Tự chạy khi mở máy&quot; để WiFi Meter luôn có trên thanh menu. App có 7 ngôn ngữ: Anh, Pháp, Trung, Nhật, Hàn, Tây Ban Nha và Việt; mặc định theo ngôn ngữ của máy.">In the app's Settings, turn on "Open at login" to keep WiFi Meter in your menu bar. The app comes in 7 languages: English, French, Chinese, Japanese, Korean, Spanish and Vietnamese, following your Mac's language by default.</p>
 
-  <h2 data-vi="Gỡ app">Removing the app</h2>
+  <h2 id="sec-9" data-vi="Gỡ app">Removing the app</h2>
   <p data-vi="Thoát app bằng nút Thoát trong bảng thanh menu, rồi kéo WiFi Meter từ thư mục Applications vào Thùng rác.">Quit the app with the Quit button in its menu bar panel, then drag WiFi Meter from Applications to the Trash.</p>
 
-  <h2 data-vi="Quyền riêng tư">Privacy</h2>
+  <h2 id="sec-10" data-vi="Quyền riêng tư">Privacy</h2>
   <p data-vi="WiFi Meter không thu thập dữ liệu nào. Xem &lt;a href=&quot;/wifimeter/privacy&quot;&gt;Chính sách bảo mật&lt;/a&gt;.">WiFi Meter collects no data. See the <a href="/wifimeter/privacy">Privacy Policy</a>.</p>
-</div></main>
+      </article>
+    </div>
+  </div>
+</main>
 
-<footer><div class="wrap">
-  <span><a href="/wifimeter">WiFi Meter</a></span>
-  <span><a href="/wifimeter/privacy" data-vi="Chính sách bảo mật">Privacy Policy</a> · <a href="/wifimeter/support" data-vi="Hỗ trợ">Support</a> · <a href="mailto:support@paxneo.net">support@paxneo.net</a></span>
-</div></footer>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M19 48V20C19 17.8 20.8 16 23 16H33.5C41 16 47 21.6 47 28.5C47 35.4 41 41 33.5 41H27" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35L39 23" stroke="#5664E8" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="35" r="3.8" fill="#5664E8"/><path d="M45 10.5L47.1 15.9L52.5 18L47.1 20.1L45 25.5L42.9 20.1L37.5 18L42.9 15.9L45 10.5Z" fill="#E4F55A"/></svg></span><span>Paxneo</span></a>
+        <p data-vi="Paxneo LLC làm các ứng dụng gọn nhẹ cho iPhone và Mac.">Paxneo LLC builds focused apps for iPhone and Mac.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-vi="Sản phẩm">Products</h4>
+        <ul><li><a href="/memcredit">MemCredit</a></li><li><a href="/wifimeter">WiFi Meter</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-vi="Hỗ trợ">Support</h4>
+        <ul><li><a href="/memcredit/support" data-vi="Hỗ trợ MemCredit">MemCredit help</a></li><li><a href="/wifimeter/support" data-vi="Hỗ trợ WiFi Meter">WiFi Meter help</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-vi="Pháp lý">Legal</h4>
+        <ul><li><a href="/privacy" data-vi="Bảo mật">Privacy</a></li><li><a href="/terms" data-vi="Điều khoản">Terms</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="contact" data-vi="Liên hệ">Contact</h4>
+        <ul><li><a href="mailto:support@paxneo.net">support@paxneo.net</a></li><li><a href="https://mail.google.com/mail/?view=cm&amp;to=support@paxneo.net" target="_blank" rel="noopener" data-vi="Gửi qua Gmail">Write via Gmail</a></li><li><button type="button" class="copy-email" data-copy="support@paxneo.net" data-vi="Sao chép email">Copy email</button></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Paxneo LLC · 30 N. Gould Street, Suite R, Sheridan, WY 82801, USA</span>
+      <nav><a href="/privacy" data-vi="Bảo mật">Privacy</a><a href="/terms" data-vi="Điều khoản">Terms</a></nav>
+    </div>
+  </div>
+</footer>
 
-<script>
-  var nodes=document.querySelectorAll('[data-vi]');
-  nodes.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
-  function setLang(l){
-    document.documentElement.lang=l;
-    nodes.forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
-    document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===l); });
-    try{ localStorage.setItem('paxneo_lang', l); }catch(e){}
-  }
-  var saved=null; try{ saved=localStorage.getItem('paxneo_lang'); }catch(e){}
-  var def=saved||((navigator.language||'en').toLowerCase().indexOf('vi')===0?'vi':'en');
-  document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang')); }); });
-  setLang(def);
-</script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>

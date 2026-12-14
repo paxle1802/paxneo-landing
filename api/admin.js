@@ -13,7 +13,11 @@ export default async function handler(req, res) {
   if (!authed(req)) return res.status(401).json({ error: 'Unauthorized' });
 
   if (req.method === 'GET') {
-    try { return res.status(200).json({ ok: true, orders: await listOrders() }); }
+    try {
+      // Attach the delivered course-access link per order — used as delivery proof in the detail view.
+      const orders = (await listOrders()).map((o) => ({ ...o, link: courseLink(o.courseId) }));
+      return res.status(200).json({ ok: true, orders });
+    }
     catch (e) { return res.status(500).json({ error: 'Store unavailable', detail: String(e) }); }
   }
 

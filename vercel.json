@@ -15,6 +15,16 @@
       "source": "/memcard/:path*",
       "destination": "/memcredit/:path*",
       "permanent": true
+    },
+    {
+      "source": "/hp10x",
+      "destination": "/hp-printer-driver-macos",
+      "permanent": true
+    },
+    {
+      "source": "/hp10x/:path*",
+      "destination": "/hp-printer-driver-macos/:path*",
+      "permanent": true
     }
   ]
 }
