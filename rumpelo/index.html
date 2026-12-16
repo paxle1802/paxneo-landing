@@ -208,8 +208,8 @@
         </div>
         <div class="card reveal">
           <div class="card-top"><span class="card-icon"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2l6 2.5v4.5c0 3.6-2.5 6.4-6 7.5-3.5-1.1-6-3.9-6-7.5V4.5L9 2z"/><path d="M6.5 9l1.7 1.7 3.3-3.5"/></svg></span><span class="mono-label">06</span></div>
-          <h3 data-vi="Hạ tầng Châu Âu chuẩn GDPR cho người học tại Đức">EU-Hosted Privacy &amp; Low-Latency Audio</h3>
-          <p data-vi="Xử lý âm thanh streaming 16 kHz PCM tại cụm máy chủ đám mây Châu Âu / Đức, giảm độ trễ phản hồi cho học viên tại Đức, Châu Âu và Đông Nam Á, không bán dữ liệu giọng nói.">Streams 16 kHz PCM audio to EU / Germany cloud regions for low-latency feedback across DACH and global learners with strict GDPR voice privacy.</p>
+          <h3 data-vi="Bảo vệ quyền riêng tư giọng nói theo mặc định">Voice Privacy by Default</h3>
+          <p data-vi="Gửi âm thanh 16 kHz lên Google Cloud để chấm điểm. Bản ghi không được lưu lại sau khi chấm trừ khi người học chủ động đồng ý đóng góp, và dữ liệu giọng nói không bao giờ được bán.">Sends 16 kHz audio to Google Cloud for scoring. Recordings are not retained after scoring unless the learner opts in, and voice data is never sold.</p>
         </div>
       </div>
     </div>
@@ -219,8 +219,8 @@
   <section class="section section--subtle" id="speech-stack">
     <div class="container split">
       <div class="split-text">
-        <h2 data-vi="Kiến trúc Speech AI &amp; hạ tầng GPU đám mây">Speech AI &amp; low-latency cloud GPU architecture</h2>
-        <p data-vi="Rumpelo mở rộng thế mạnh xử lý âm thanh Swift DSP của Paxneo LLC sang mảng học ngôn ngữ, đặt trọng tâm vào độ chính xác ngữ âm tiếng Đức trên hạ tầng Multi-Cloud GPU &amp; Speech AI.">Rumpelo extends Paxneo LLC's native Swift audio engineering into applied language AI, built on a modular multi-cloud GPU &amp; speech AI architecture for German phonetic precision.</p>
+        <h2 data-vi="Kiến trúc Speech AI trên Google Cloud">Speech AI architecture on Google Cloud</h2>
+        <p data-vi="Rumpelo mở rộng thế mạnh xử lý âm thanh Swift DSP của Paxneo LLC sang mảng học ngôn ngữ, đặt trọng tâm vào độ chính xác ngữ âm tiếng Đức trên hạ tầng Google Cloud (Cloud Run, Vertex AI và Cloud Text-to-Speech).">Rumpelo extends Paxneo LLC's native Swift audio engineering into applied language AI, built on Google Cloud (Cloud Run, Vertex AI, and Cloud Text-to-Speech) for German phonetic precision.</p>
       </div>
       <div class="table-wrap">
         <table class="data-table">
@@ -229,7 +229,7 @@
             <tr><td>Speech Assessment</td><td data-vi="Lõi chấm điểm âm vị IPA tiếng Đức (de-DE, de-AT, de-CH) — đánh giá phoneme, syllable, prosody &amp; fluency theo thời gian thực">Proprietary German acoustic phoneme scoring (de-DE, de-AT, de-CH) — real-time IPA phoneme, syllable, prosody &amp; fluency diagnostics</td></tr>
             <tr><td>Reference Voices</td><td data-vi="Giọng đọc Neural German TTS bản xứ (nam &amp; nữ) hỗ trợ điều chỉnh tốc độ 0.7x–1.0x cho luyện shadowing">Studio-grade Neural German TTS (female &amp; male native voices) with 0.7x–1.0x speed &amp; shadowing controls</td></tr>
             <tr><td>Adaptive Coach</td><td data-vi="Gia sư AI đa phương thức sinh bài tập cặp tối thiểu, hội thoại A1–C1 và giải thích khẩu hình tiếng Anh / Việt / Đức">Multimodal AI coach generating adaptive A1–C1 roleplays, minimal-pair drills, and EN/DE/VI articulation tips</td></tr>
-            <tr><td>Cloud Backend</td><td data-vi="Hạ tầng Multi-Cloud GPU &amp; Serverless đặt tại Châu Âu/Đức, PostgreSQL lưu đồ thị 40+ âm vị, bộ nhớ đệm audio toàn cầu">EU/DACH multi-cloud GPU &amp; serverless inference, managed PostgreSQL mastery graphs, global edge audio caching</td></tr>
+            <tr><td>Cloud Backend</td><td data-vi="Hạ tầng serverless Google Cloud: Cloud Run chấm điểm âm học (dự kiến tăng tốc GPU), Vertex AI cho gia sư AI, Cloud Text-to-Speech cho giọng mẫu có bộ nhớ đệm">Google Cloud serverless inference on Cloud Run (GPU acceleration planned), Vertex AI coaching model, Cloud Text-to-Speech reference audio with cached playback</td></tr>
             <tr><td>Mobile Clients</td><td data-vi="SwiftUI (iOS) &amp; Mobile Audio Engine (AVAudioEngine 16 kHz PCM streaming + phân tích biên độ trực tiếp)">SwiftUI (iOS) &amp; cross-platform mobile audio capture (16 kHz PCM streaming + live pitch/waveform visualizer)</td></tr>
           </tbody>
         </table>
