@@ -101,6 +101,16 @@
   ]
 }
 </script>
+<style>
+  /* five app cards: rows of three and two; four store cards: two rows of two */
+  @media (min-width:1181px){
+    .hub-grid--five{grid-template-columns:repeat(6,1fr)}
+    .hub-grid--five>*{grid-column:span 2}
+    .hub-grid--five>:nth-child(n+4){grid-column:span 3}
+  }
+  @media (min-width:640px) and (max-width:1180px){.hub-grid--five>:last-child{grid-column:span 2}}
+  @media (min-width:640px){.product-cards--four{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 
@@ -141,10 +151,14 @@
       <div class="nav-dd">
         <button type="button" class="nav-dd__trigger" aria-expanded="false" aria-haspopup="true"><span data-vi="Ứng dụng">Apps</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-dd__panel" role="menu">
-          <div class="nav-dd__head"><span data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</span><span>4</span></div>
+          <div class="nav-dd__head"><span data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</span><span>5</span></div>
           <a href="https://rumpelo.com" target="_blank" rel="noopener" class="nav-dd__item" role="menuitem">
             <span class="nav-dd__icon"><img src="/assets/img/rumpelo-icon.svg" alt="" width="36" height="36"></span>
             <span><span class="nav-dd__title">Rumpelo ↗ <span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></span><span class="nav-dd__desc" data-vi="iOS &amp; Android · Luyện phát âm tiếng Đức AI">iOS &amp; Android · German Pronunciation AI</span></span>
+          </a>
+          <a href="/landspan" class="nav-dd__item" role="menuitem">
+            <span class="nav-dd__icon"><img src="/landspan/img/icon.png" alt="" width="36" height="36"></span>
+            <span><span class="nav-dd__title">LandSpan <span class="nav-dd__pill nav-dd__pill--live">iOS</span></span><span class="nav-dd__desc" data-vi="Đo diện tích đất &amp; gửi báo giá PDF">Measure land &amp; send PDF quotes</span></span>
           </a>
           <a href="/memcredit" class="nav-dd__item" role="menuitem">
             <span class="nav-dd__icon"><img src="/memcredit/img/icon.png" alt="" width="36" height="36"></span>
@@ -183,6 +197,7 @@
   <a href="/rumpelo" class="mobile-sub"><span>Rumpelo</span><span class="nav-dd__pill nav-dd__pill--dev" data-vi="Đang phát triển">In Dev</span></a>
   <div class="mobile-group" data-vi="Ứng dụng Di động &amp; Mac">Mobile &amp; macOS Apps</div>
   <a href="https://rumpelo.com" target="_blank" rel="noopener" class="mobile-sub"><span>rumpelo.com ↗</span><span class="nav-dd__pill nav-dd__pill--dev">iOS/Android</span></a>
+  <a href="/landspan" class="mobile-sub"><span>LandSpan</span><span class="nav-dd__pill nav-dd__pill--live">iOS</span></a>
   <a href="/memcredit" class="mobile-sub"><span>MemCredit</span><span class="nav-dd__pill nav-dd__pill--live">iOS</span></a>
   <a href="/wifimeter" class="mobile-sub"><span>WiFi Meter</span><span class="nav-dd__pill nav-dd__pill--live">macOS</span></a>
   <a href="/hp-printer-driver-macos" class="mobile-sub"><span>HP 10x Driver</span><span class="nav-dd__pill">Free</span></a>
@@ -201,7 +216,7 @@
       <p class="eyebrow" data-vi="Paxneo LLC · AI Đa phương thức cho Thương mại, Video, Âm nhạc &amp; Ngôn ngữ">Paxneo LLC · Applied Multimodal AI for Commerce, Video, Audio &amp; Speech</p>
       <h1 data-vi="Phần mềm AI tự động cho thương mại, video quảng cáo, âm nhạc gốc và luyện phát âm AI">Autonomous AI software for social commerce, video marketing, original audio, and speech AI</h1>
       <div class="hero-sub">
-        <p data-vi="Paxneo LLC phát triển bộ sản phẩm AI ứng dụng gồm Paxneo Social, NEO-ULTRA, VibeChord và Rumpelo (luyện phát âm tiếng Đức — đang phát triển), bên cạnh các ứng dụng Apple bản địa như MemCredit, WiFi Meter và HP 10x Driver.">Paxneo LLC builds applied AI software — Paxneo Social, NEO-ULTRA, VibeChord, and Rumpelo (German pronunciation AI, in development) — alongside shipped native Apple utilities including MemCredit, WiFi Meter, and HP 10x Driver.</p>
+        <p data-vi="Paxneo LLC phát triển bộ sản phẩm AI ứng dụng gồm Paxneo Social, NEO-ULTRA, VibeChord và Rumpelo (luyện phát âm tiếng Đức — đang phát triển), bên cạnh các ứng dụng Apple bản địa như LandSpan, MemCredit, WiFi Meter và HP 10x Driver.">Paxneo LLC builds applied AI software — Paxneo Social, NEO-ULTRA, VibeChord, and Rumpelo (German pronunciation AI, in development) — alongside shipped native Apple apps including LandSpan, MemCredit, WiFi Meter, and HP 10x Driver.</p>
         <div class="btn-row">
           <a href="#products-hub" class="btn btn-primary" data-vi="Xem tất cả sản phẩm &amp; App">Explore All Products &amp; Apps</a>
           <a href="https://rumpelo.com" target="_blank" rel="noopener" class="btn btn-secondary"><span data-vi="Rumpelo · Luyện tiếng Đức AI">Rumpelo · German AI</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
@@ -402,7 +417,7 @@
             <h3 data-vi="Ứng dụng Di động &amp; macOS">Mobile &amp; macOS Apps</h3>
             <a href="#apps" class="link-arrow"><span data-vi="Xem đầy đủ Apple Apps">All native apps</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
-          <div class="hub-grid">
+          <div class="hub-grid hub-grid--five">
             <article class="hub-card hub-card--highlight reveal">
               <div class="hub-card__top">
                 <div class="hub-card__id">
@@ -415,6 +430,21 @@
               <div class="hub-card__foot">
                 <a href="https://rumpelo.com" target="_blank" rel="noopener" class="link-arrow"><span>rumpelo.com</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
                 <a href="/rumpelo" class="mono faint" data-vi="Kiến trúc">Specs</a>
+              </div>
+            </article>
+
+            <article class="hub-card reveal">
+              <div class="hub-card__top">
+                <div class="hub-card__id">
+                  <img src="/landspan/img/icon.png" alt="LandSpan" width="40" height="40" loading="lazy">
+                  <div><h4>LandSpan</h4><span>iPhone · iOS 17+</span></div>
+                </div>
+                <span class="nav-dd__pill nav-dd__pill--live">App Store</span>
+              </div>
+              <p data-vi="Đo diện tích sân, đất trên ảnh vệ tinh hoặc đi bộ với GPS, trừ phần nhà rồi gửi báo giá PDF.">Measure yards and land by satellite map or GPS walk, cut out the house, and send a PDF quote.</p>
+              <div class="hub-card__foot">
+                <a href="/landspan" class="link-arrow"><span data-vi="Xem ứng dụng">View app</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <span class="mono faint">Free + Pro</span>
               </div>
             </article>
 
@@ -788,9 +818,24 @@
     <div class="container">
       <div class="sec-head">
         <h2 data-vi="Các ứng dụng iPhone &amp; Mac đã phát hành">Shipped apps for iPhone and Mac</h2>
-        <div class="side"><p data-vi="Bên cạnh các nền tảng AI đám mây, Paxneo LLC còn phát hành bộ ứng dụng bản địa miễn phí, tôn trọng quyền riêng tư trên Apple App Store và macOS.">Alongside our cloud AI platforms, Paxneo LLC ships free, privacy-first native utilities on the Apple App Store and macOS.</p></div>
+        <div class="side"><p data-vi="Bên cạnh các nền tảng AI đám mây, Paxneo LLC còn phát hành bộ ứng dụng bản địa tôn trọng quyền riêng tư trên Apple App Store và macOS.">Alongside our cloud AI platforms, Paxneo LLC ships privacy-first native apps on the Apple App Store and macOS.</p></div>
       </div>
-      <div class="product-cards">
+      <div class="product-cards product-cards--four">
+        <article class="pcard reveal">
+          <div class="pcard-body">
+            <div class="pcard-id">
+              <img src="/landspan/img/icon.png" alt="LandSpan" width="44" height="44" loading="lazy">
+              <div><h3>LandSpan</h3><span>iPhone · App Store</span></div>
+            </div>
+            <p data-vi="Chấm góc trên ảnh vệ tinh hoặc đi bộ với GPS để đo sân, đất, trừ phần nhà rồi gửi báo giá PDF cắt cỏ, cỏ cuộn, đá sỏi, hàng rào hay bê tông.">Tap corners on a satellite map or walk the edge with GPS, cut out the house, and send a PDF quote for mowing, sod, mulch, fence or concrete.</p>
+            <div class="tags"><span class="tag tag--live"><span class="dot"></span>App Store</span><span class="tag" data-vi="Tải miễn phí · Có gói Pro">Free download · Pro plans</span></div>
+          </div>
+          <div class="pcard-foot">
+            <a href="https://apps.apple.com/app/id6852333840" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-vi="Tải trên App Store">App Store</a>
+            <a href="/landspan" class="btn btn-secondary btn-sm" data-vi="Chi tiết">Learn more</a>
+          </div>
+        </article>
+
         <article class="pcard reveal">
           <div class="pcard-body">
             <div class="pcard-id">
@@ -923,6 +968,7 @@
       <div class="footer-col">
         <h4 data-vi="Ứng dụng Apple">Apple Apps</h4>
         <ul>
+          <li><a href="/landspan">LandSpan</a></li>
           <li><a href="/memcredit">MemCredit</a></li>
           <li><a href="/wifimeter">WiFi Meter</a></li>
           <li><a href="/hp-printer-driver-macos">HP 10x Driver</a></li>
